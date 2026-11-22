@@ -17,12 +17,39 @@ final class Favorites: ObservableObject {
     @Published private(set) var items: [Listing] = []
     @Published private(set) var recent: [Listing] = []
     @Published private(set) var searches: [SavedSearch] = []
+    @Published private(set) var hidden: [String] = []
+    @Published private(set) var blocked: [String] = []
+    private static let hiddenKey = "scrounger.hidden"
+    private static let blockedKey = "scrounger.blocked"
 
     init() {
         items = Self.load(Self.key)
         recent = Self.load(Self.recentKey)
         searches = Self.load(Self.searchesKey)
+        hidden = Self.load(Self.hiddenKey)
+        blocked = Self.load(Self.blockedKey)
     }
+
+    // MARK: Report and block (App Review 1.2). Kept on this device; each one is also mailed to the developer.
+
+    func isHidden(_ l: Listing) -> Bool {
+        hidden.contains(l.uuid) || l.images.contains(where: blocked.contains) || blocked.contains(Self.titleKey(l.title))
+    }
+
+    func hide(_ l: Listing) {
+        hidden.append(l.uuid)
+        Self.store(hidden, Self.hiddenKey)
+    }
+
+    /// Craigslist shows no poster name, so a poster is known by their photos and their title,
+    /// which reposts reuse. ponytail: exact matches only; fuzzy titles if blocked posters slip through.
+    func block(_ l: Listing) {
+        hide(l)
+        blocked += l.images + [Self.titleKey(l.title)]
+        Self.store(blocked, Self.blockedKey)
+    }
+
+    private static func titleKey(_ t: String) -> String { "title:" + t.lowercased().filter { $0.isLetter || $0.isNumber } }
 
     private static func load<T: Decodable>(_ key: String) -> [T] {
         guard let data = UserDefaults.standard.data(forKey: key) else { return [] }

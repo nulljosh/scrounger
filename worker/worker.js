@@ -298,6 +298,27 @@ async function post(uuid) {
   });
 }
 
+// Report and Block from the apps (App Review guideline 1.2). Each one is mailed to the developer,
+// who reads it within a day. The app has already hidden the posting, so nothing waits on this.
+async function report(req, env) {
+  if (req.method !== "POST") return json({ error: "POST only" }, 405);
+  let b;
+  try { b = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+  const kind = b.kind === "block" ? "Block" : "Report";
+  const uuid = String(b.uuid || "");
+  if (!/^[\w-]{1,64}$/.test(uuid)) return json({ error: "bad posting" }, 400);
+  const title = String(b.title || "").slice(0, 200);
+  const reason = String(b.reason || "").slice(0, 500);
+  const link = /^https:\/\/[\w.-]*craigslist\.org\//.test(b.url || "") ? String(b.url).slice(0, 300) : "";
+  const text = `${kind} from the Scrounger app.\n\nPosting: ${title}\nID: ${uuid}\n${link ? `Link: ${link}\n` : ""}${reason ? `Reason: ${reason}\n` : ""}`;
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: "Scrounger <noreply@jaybulb.com>", to: env.REPORT_TO, subject: `Scrounger ${kind.toLowerCase()}: ${title || uuid}`, text }),
+  });
+  return r.ok ? json({ ok: true }) : json({ error: "could not send" }, 502);
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -308,6 +329,7 @@ export default {
     if (url.pathname === "/api/search") return search(url, env);
     if (url.pathname === "/api/nearest") return nearest(url);
     if (url.pathname === "/api/cities") return cities();
+    if (url.pathname === "/api/report") return report(req, env);
     const uuid = url.pathname.match(/^\/api\/post\/([\w-]+)$/)?.[1];
     if (uuid) return post(uuid);
     return json({ error: "not found" }, 404);

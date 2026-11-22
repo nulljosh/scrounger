@@ -6,7 +6,7 @@ struct ScroungerMacApp: App {
 
     var body: some Scene {
         WindowGroup {
-            MacRootView().environmentObject(favorites)
+            MacRootView().environmentObject(favorites).modifier(TermsGate())
         }
         .defaultSize(width: 1080, height: 720)
     }

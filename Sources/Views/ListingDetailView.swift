@@ -4,6 +4,9 @@ struct ListingDetailView: View {
     let listing: Listing
     var api = CraigslistAPI()
     @EnvironmentObject private var favorites: Favorites
+    @Environment(\.dismiss) private var dismiss
+    @State private var reporting = false
+    @State private var blocking = false
 
     @State private var detail: PostingDetail?
     @State private var failure: String?
@@ -30,6 +33,24 @@ struct ListingDetailView: View {
                     ShareLink(item: link, subject: Text(listing.title))
                 }
             }
+            ToolbarItem {
+                Menu {
+                    Button("Report listing", systemImage: "flag") { reporting = true }
+                    Button("Block poster", systemImage: "hand.raised", role: .destructive) { blocking = true }
+                } label: { Label("More", systemImage: "ellipsis.circle") }
+            }
+        }
+        .confirmationDialog("Report this listing?", isPresented: $reporting, titleVisibility: .visible) {
+            ForEach(["Scam or fraud", "Offensive or abusive", "Prohibited item", "Something else"], id: \.self) { reason in
+                Button(reason) { moderate("report", reason) }
+            }
+        } message: {
+            Text("It leaves your results now, and the developer reads every report within 24 hours.")
+        }
+        .confirmationDialog("Block this poster?", isPresented: $blocking, titleVisibility: .visible) {
+            Button("Block poster", role: .destructive) { moderate("block", "") }
+        } message: {
+            Text("Their listings leave your results right away, and the developer is told.")
         }
         .task {
             favorites.viewed(listing)
@@ -82,6 +103,13 @@ struct ListingDetailView: View {
         } else {
             ProgressView()
         }
+    }
+
+    private func moderate(_ kind: String, _ reason: String) {
+        if kind == "block" { favorites.block(listing) } else { favorites.hide(listing) }
+        let api = api, listing = listing
+        Task { await api.report(listing, kind: kind, reason: reason) }
+        dismiss()
     }
 
     private func load() async {

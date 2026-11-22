@@ -6,7 +6,7 @@ struct ScroungerApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView().environmentObject(favorites)
+            RootView().environmentObject(favorites).modifier(TermsGate())
         }
     }
 }

@@ -84,3 +84,24 @@ test("nearestArea picks the closest Craigslist city", () => {
   assert.equal(nearestArea(areas, 49.28, -123.12), "vancouver");
   assert.equal(nearestArea(areas, 40.71, -74.0), "newyork");
 });
+
+test("report mails the developer, and rejects a bad posting id", async () => {
+  const sent = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { sent.push({ url, body: JSON.parse(init.body) }); return new Response("{}", { status: 200 }); };
+  try {
+    const env = { ...makeEnv(), RESEND_API_KEY: "k", REPORT_TO: "dev@example.com" };
+    const post = (body) => worker.fetch(new Request("https://x/api/report", { method: "POST", body: JSON.stringify(body) }), env);
+    const ok = await post({ kind: "block", uuid: "abc-123", title: "Bike", url: "https://vancouver.craigslist.org/x", reason: "Scam" });
+    assert.equal(ok.status, 200);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].url, "https://api.resend.com/emails");
+    assert.equal(sent[0].body.to, "dev@example.com");
+    assert.match(sent[0].body.subject, /block: Bike/);
+    assert.match(sent[0].body.text, /Reason: Scam/);
+    assert.equal((await post({ uuid: "../etc" })).status, 400);
+    assert.equal(sent.length, 1);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});

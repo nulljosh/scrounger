@@ -69,6 +69,17 @@ struct CraigslistAPI {
     // curbside-api worker has a binding to. Everything else stays native.
     private static let workerAPI = "https://curbside-api.trommatic.workers.dev"
 
+    /// Report or Block: the Worker mails it to the developer. The app has already hidden the post,
+    /// so a failed send costs nothing on screen. ponytail: no retry queue.
+    func report(_ listing: Listing, kind: String, reason: String) async {
+        var r = URLRequest(url: URL(string: Self.workerAPI + "/api/report")!)
+        r.httpMethod = "POST"
+        r.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        r.httpBody = try? JSONEncoder().encode(["kind": kind, "uuid": listing.uuid, "title": listing.title,
+                                                "url": listing.url?.absoluteString ?? "", "reason": reason])
+        _ = try? await URLSession.shared.data(for: r)
+    }
+
     private struct WorkerSearchResponse: Decodable {
         let items: [WorkerItem]
         let total: Int

@@ -12,7 +12,9 @@ struct ResultsList: View {
     @EnvironmentObject private var favorites: Favorites
     @State private var showMap = false
 
-    private var listings: [Listing] { savedOnly ?? model.listings }
+    /// Reported and blocked posts leave every list, the map and the recent strip at once.
+    private var listings: [Listing] { (savedOnly ?? model.listings).filter { !favorites.isHidden($0) } }
+    private var recent: [Listing] { favorites.recent.filter { !favorites.isHidden($0) } }
 
     var body: some View {
         Group {
@@ -126,7 +128,7 @@ struct ResultsList: View {
     }
 
     @ViewBuilder private var rows: some View {
-        if savedOnly == nil, !favorites.recent.isEmpty {
+        if savedOnly == nil, !recent.isEmpty {
             Section("Recently viewed") { recentStrip }
         }
         ForEach(listings) { row($0) }
@@ -136,7 +138,7 @@ struct ResultsList: View {
     private var recentStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 12) {
-                ForEach(favorites.recent) { listing in
+                ForEach(recent) { listing in
                     Button { selection = listing } label: {
                         VStack(alignment: .leading, spacing: 4) {
                             AsyncImage(url: listing.thumbURL) { $0.resizable().aspectRatio(contentMode: .fill) }
