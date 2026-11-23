@@ -18,8 +18,12 @@ struct Listing: Identifiable, Hashable, Codable {
     /// Saved items only: the seller took the post down.
     var gone: Bool? = nil
 
-    var thumbURL: URL? { images.first.flatMap { URL(string: $0 + "_300x300.jpg") } }
-    var imageURLs: [URL] { images.compactMap { URL(string: $0 + "_600x450.jpg") } }
+    var thumbURL: URL? { images.first.flatMap { URL(string: Self.base($0) + "_300x300.jpg") } }
+    var imageURLs: [URL] { images.compactMap { URL(string: Self.base($0) + "_600x450.jpg") } }
+    /// The deals worker sends finished URLs (`…_600x450.jpg`), sapi sends bare ids. Strip any size suffix.
+    static func base(_ image: String) -> String {
+        image.replacingOccurrences(of: #"_\d+x\d+\.jpg$"#, with: "", options: .regularExpression)
+    }
     var url: URL? {
         guard let slug else { return nil }
         return URL(string: "https://www.craigslist.org/view/d/\(slug)/\(uuid)")

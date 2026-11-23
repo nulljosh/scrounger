@@ -124,4 +124,10 @@ final class CraigslistAPITests: XCTestCase {
         f.query = ""
         XCTAssertEqual(f.label, "For sale in vancouver")
     }
+
+    /// Worker URLs arrive finished, sapi ids arrive bare. Both must end with exactly one size.
+    func testImageSizeSuffixIsNotDoubled() {
+        XCTAssertEqual(Listing.base("https://images.craigslist.org/00v0v_abc_600x450.jpg"), "https://images.craigslist.org/00v0v_abc")
+        XCTAssertEqual(Listing.base("https://images.craigslist.org/00v0v_abc"), "https://images.craigslist.org/00v0v_abc")
+    }
 }

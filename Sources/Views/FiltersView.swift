@@ -20,35 +20,40 @@ struct FiltersView: View {
         Form {
             #if os(macOS)
             // iOS gets this from .searchable on the results list.
-            Section { TextField("Search listings", text: $filters.query) }
+            Section { TextField("Search", text: $filters.query, prompt: Text("Search listings")) }
             #endif
             Section("Where") {
                 Button(locating ? "Finding you…" : "Near me") { findMe() }
                     .disabled(locating)
                 if let locateError { Text(locateError).font(.footnote).foregroundStyle(.secondary) }
-                TextField("Find a city", text: $cityQuery)
+                TextField("Find", text: $cityQuery, prompt: Text("Filter cities"))
                 Picker("City", selection: $filters.city) {
                     ForEach(options) { city in
                         Text(city.name).tag(city.slug)
                     }
                 }
-                TextField("Postal or ZIP", text: $filters.postal)
-                TextField("Distance (km)", text: $filters.distance)
+                TextField("Postal", text: $filters.postal, prompt: Text("Postal or ZIP"))
+                TextField("Radius", text: $filters.distance, prompt: Text("km"))
             }
             Section("What") {
                 Picker("Category", selection: $filters.category) {
                     ForEach(Category.all) { Text($0.name).tag($0.id) }
                 }
-                TextField("Min price", text: $filters.minPrice)
-                TextField("Max price", text: $filters.maxPrice)
+                TextField("Min price", text: $filters.minPrice, prompt: Text("$0"))
+                TextField("Max price", text: $filters.maxPrice, prompt: Text("Any"))
                 Toggle("Has photo", isOn: $filters.hasPhoto)
                 Picker("Sort", selection: $filters.sort) {
                     ForEach(SearchFilters.sorts, id: \.0) { Text($0.1).tag($0.0) }
                 }
             }
-            Button("Search", action: onSearch)
-                .keyboardShortcut(.defaultAction)
+            Section {
+                Button(action: onSearch) { Text("Search").frame(maxWidth: .infinity) }
+                    .keyboardShortcut(.defaultAction)
+                    .controlSize(.large)
+                    .buttonStyle(.borderedProminent)
+            }
         }
+        .formStyle(.grouped)
         .onSubmit(onSearch)
         .task { cities = await City.load() }
     }
