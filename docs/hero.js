@@ -1,8 +1,8 @@
-// Hero wall: Scrounger's grid, live. The newest Vancouver posts with photos, straight from Scrounger's own API;
-// each card swaps in a fresh post every few seconds. Every string is a stranger's, so textContent only.
+// Hero: one full-bleed live listing behind the copy. The newest Vancouver post with a photo, straight from Scrounger's
+// own API; it swaps in a fresh post every few seconds. One surface, never a card wall. Every string is a stranger's, so textContent only.
 (function () {
   var wall = document.getElementById('lwall'); if (!wall) return;
-  var w = innerWidth, cols = w <= 760 ? 2 : w <= 1100 ? 3 : 4, n = cols * (w <= 560 ? 4 : 3);
+  var n = 1;
   var API = 'https://curbside-api.trommatic.workers.dev/api/search?city=vancouver&sort=date';
   var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   var ago = function (t) { var m = Math.max(1, Math.round((Date.now() / 1000 - t) / 60)); return m < 60 ? m + 'm' : Math.round(m / 60) + 'h'; };
@@ -35,7 +35,7 @@
   }).catch(function () {});
 })();
 
-// Hero parallax: the wall drifts at 0.45, the copy lifts at 0.2 and fades. Off under reduced motion.
+// Hero parallax: the listing drifts at 0.45, the copy lifts at 0.2 and fades. Off under reduced motion.
 (function () {
   var bg = document.querySelector('.hero-bg'), copy = document.querySelector('.hero .inner');
   if (!bg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

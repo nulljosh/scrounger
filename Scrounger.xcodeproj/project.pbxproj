@@ -13,6 +13,8 @@
 		21EC236F911330AC5B39AFFD /* Cities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A12A1D5B7FE9FAB458D6563 /* Cities.swift */; };
 		24ABF30E215B9EF3834CD49C /* search-fixture.json in Resources */ = {isa = PBXBuildFile; fileRef = 0204A2C9ECA6E0A4EC24AC28 /* search-fixture.json */; };
 		24B1045BFA24BC3BBA4E7A04 /* ListingDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9E7BA0D5952B506CC0B09D4 /* ListingDetailView.swift */; };
+		2E10B7A7C8D55E0F5BCEAC56 /* TermsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 507C9928C6FFC2DA3F708FE8 /* TermsView.swift */; };
+		33AACE0639FC281075D10021 /* TermsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 507C9928C6FFC2DA3F708FE8 /* TermsView.swift */; };
 		3BB233FDDF5BA0716E8BE05A /* FiltersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1173FF19047E7B7C89C3E0A /* FiltersView.swift */; };
 		42A2D10E9250B6F3963AC518 /* CraigslistAPITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B59621AC030F0A20E7D8CFF /* CraigslistAPITests.swift */; };
 		461210C5B0BC19BC7886A1B9 /* Listing.swift in Sources */ = {isa = PBXBuildFile; fileRef = C40A7AF37060F5CA28FE324A /* Listing.swift */; };
@@ -30,6 +32,7 @@
 		CBD46DC211F871185883A3F5 /* Listing.swift in Sources */ = {isa = PBXBuildFile; fileRef = C40A7AF37060F5CA28FE324A /* Listing.swift */; };
 		CCE55DE78C4457FDA2C82A16 /* FiltersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1173FF19047E7B7C89C3E0A /* FiltersView.swift */; };
 		DBCD1AE154D48B7BFDD2DB99 /* Favorites.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D78095517FC4D1B9C251ECD /* Favorites.swift */; };
+		E243D4CE2D880B8C3EB06FBA /* ModerationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CC72BFECD12D88FAF5B4008 /* ModerationTests.swift */; };
 		E2815571F202F374852F2869 /* CraigslistAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08C77CC0A0A44813878BA222 /* CraigslistAPI.swift */; };
 		EA38DBC524CBCA51F278B884 /* NearMe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97F21CC6C0FD8776251ACC0A /* NearMe.swift */; };
 		EC994EC57404DA0B4F334E69 /* CraigslistAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08C77CC0A0A44813878BA222 /* CraigslistAPI.swift */; };
@@ -49,10 +52,12 @@
 /* Begin PBXFileReference section */
 		0204A2C9ECA6E0A4EC24AC28 /* search-fixture.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "search-fixture.json"; sourceTree = "<group>"; };
 		08C77CC0A0A44813878BA222 /* CraigslistAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CraigslistAPI.swift; sourceTree = "<group>"; };
+		0CC72BFECD12D88FAF5B4008 /* ModerationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModerationTests.swift; sourceTree = "<group>"; };
 		1B59621AC030F0A20E7D8CFF /* CraigslistAPITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CraigslistAPITests.swift; sourceTree = "<group>"; };
 		2A12A1D5B7FE9FAB458D6563 /* Cities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cities.swift; sourceTree = "<group>"; };
 		3B7330D72993CBB5A1BB34E8 /* Scrounger.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Scrounger.entitlements; sourceTree = "<group>"; };
 		3D78095517FC4D1B9C251ECD /* Favorites.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Favorites.swift; sourceTree = "<group>"; };
+		507C9928C6FFC2DA3F708FE8 /* TermsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermsView.swift; sourceTree = "<group>"; };
 		71A1B521A43572E53E87571E /* ScroungerMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScroungerMacApp.swift; sourceTree = "<group>"; };
 		8BB17E9D1D8506A1F49E1253 /* ScroungerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScroungerApp.swift; sourceTree = "<group>"; };
 		97F21CC6C0FD8776251ACC0A /* NearMe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearMe.swift; sourceTree = "<group>"; };
@@ -133,6 +138,7 @@
 				D9E7BA0D5952B506CC0B09D4 /* ListingDetailView.swift */,
 				ECB516DFF3858571381DAB91 /* ListingRow.swift */,
 				D1179F1248BA6A90D5978F82 /* ResultsList.swift */,
+				507C9928C6FFC2DA3F708FE8 /* TermsView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -141,6 +147,7 @@
 			isa = PBXGroup;
 			children = (
 				1B59621AC030F0A20E7D8CFF /* CraigslistAPITests.swift */,
+				0CC72BFECD12D88FAF5B4008 /* ModerationTests.swift */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -301,6 +308,7 @@
 				7363BD98F7975F8B65F57764 /* NearMe.swift in Sources */,
 				1FAAA613D2C1DCDC274F702C /* ResultsList.swift in Sources */,
 				91C679E0B427249AF6B5C944 /* ScroungerMacApp.swift in Sources */,
+				33AACE0639FC281075D10021 /* TermsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -318,6 +326,7 @@
 				EA38DBC524CBCA51F278B884 /* NearMe.swift in Sources */,
 				9177E21AB9DC04F16885FA81 /* ResultsList.swift in Sources */,
 				10302DC1B197CB35B277259A /* ScroungerApp.swift in Sources */,
+				2E10B7A7C8D55E0F5BCEAC56 /* TermsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -326,6 +335,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				42A2D10E9250B6F3963AC518 /* CraigslistAPITests.swift in Sources */,
+				E243D4CE2D880B8C3EB06FBA /* ModerationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
