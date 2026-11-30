@@ -81,3 +81,8 @@ Not yet compared against App Store screenshots this pass, so no competitor claim
 ## Ingested 2026-11-16
 - [ ] (Note "Curbfind", the old name) Why is Apple rejecting the iOS counterpart? Also the name sucks, fix it.
 - [ ] (Note "Scrounge") Icon needs to match the website. Why is the icon orange?
+
+## Ingested 2026-11-29
+- [ ] Needs thorough testing: posts loading, relevant/real/accurate/organized
+- [ ] UI pass (margin, padding, spacing)
+- [ ] Still needs a better name (was Curbfind)
