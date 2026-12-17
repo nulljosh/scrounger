@@ -86,3 +86,7 @@ Not yet compared against App Store screenshots this pass, so no competitor claim
 - [ ] Needs thorough testing: posts loading, relevant/real/accurate/organized
 - [ ] UI pass (margin, padding, spacing)
 - [ ] Still needs a better name (was Curbfind)
+
+## Ingested 2026-12-17
+- [ ] (Note "Scrounger and sighting") App names only, no detail. Question: what was wanted?
+- [ ] (Note "Muse") Once Muse can be directed with Claude, post some things on Facebook Marketplace, then there and on Scrounger. Details in the labs roadmap.
