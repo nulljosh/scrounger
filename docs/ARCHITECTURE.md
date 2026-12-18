@@ -46,7 +46,7 @@ Craigslist's sapi returns search results as positional arrays indexed against a 
 | `web/onboarding.js` | Search form logic: text input, category/sort/filter pickers. Calls `fetch(/api/search?...)` and renders results. Clicking a result navigates to the detail page (Craigslist's own `/view/d/` URL). |
 | `web/sw.js` | Service worker. Installed but not strictly needed (the worker's own cache-control header handles persistence). Left in place for future local-first enhancements. |
 | `docs/index.html` | Landing page wrapper with device frame injection. Embeds the live app inside an iPhone/Android/Mac window frame. One click zooms to full screen. |
-| `docs/devices.css` + `docs/tokens.css` | Styling for the device frames and app UI. Light theme with the Scrounger brand colors. |
+| `docs/land.css` + `docs/tokens.css` | Landing page styles (nav, hero card, tiles, closing card). `tokens.css` is only used by the privacy page. |
 
 ## TUI
 

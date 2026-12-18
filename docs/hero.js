@@ -1,51 +1,24 @@
-// Hero: one full-bleed live listing behind the copy. The newest Vancouver post with a photo, straight from Scrounger's
-// own API; it swaps in a fresh post every few seconds. One surface, never a card wall. Every string is a stranger's, so textContent only.
+// Hero: real listings drifting at three depths, the way jaybulb.com floats its app icons. Straight from Scrounger's own
+// API. Every string is a stranger's, so textContent only. No results, no floats: the sky still stands on its own.
 (function () {
-  var wall = document.getElementById('lwall'); if (!wall) return;
-  var n = 1;
+  var sky = document.querySelector('.sky'); if (!sky) return;
+  // x%, y%, width px, depth 1 (far) to 3 (near), tilt
+  var SPOTS = [[9, 20, 190, 3, -7], [91, 22, 200, 3, 6], [8, 68, 176, 2, 5], [92, 70, 184, 3, -5], [24, 88, 168, 2, -4], [76, 89, 172, 2, 5], [27, 9, 120, 1, 6], [72, 8, 124, 1, -6], [50, 96, 130, 1, 3]];
   var API = 'https://curbside-api.trommatic.workers.dev/api/search?city=vancouver&sort=date';
-  var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-  var ago = function (t) { var m = Math.max(1, Math.round((Date.now() / 1000 - t) / 60)); return m < 60 ? m + 'm' : Math.round(m / 60) + 'h'; };
   fetch(API).then(function (r) { return r.json(); }).then(function (d) {
-    var items = (d.items || []).filter(function (it) { return it.thumb && it.priceString && it.title; });
-    if (items.length < n) return; // nothing to show beats a half-empty wall
-    var k = 0, cards = [];
-    function fill(c, fresh) {
-      var it = items[k++ % items.length];
-      c.img.src = it.thumb.replace('_300x300', '_600x450'); c.price.firstChild.textContent = it.priceString;
-      c.title.textContent = it.title; c.sub.textContent = [it.location, ago(it.postedDate)].filter(Boolean).join(' · ');
-      c.a.classList.toggle('new', !!fresh);
-    }
-    for (var i = 0; i < n; i++) {
-      var a = el('div', 'lc'), m = el('div', 'lc-meta'), c = { a: a };
-      a.appendChild(c.img = el('img')); c.img.alt = ''; c.img.decoding = 'async';
-      c.price = el('span', 'lc-price', ' '); c.price.appendChild(el('span', 'lc-new', 'New'));
-      m.appendChild(c.price); m.appendChild(c.title = el('span', 'lc-title')); m.appendChild(c.sub = el('span', 'lc-sub'));
-      a.appendChild(m); fill(c); wall.appendChild(a); cards.push(c);
-    }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    cards.forEach(function (c, j) {
-      (function loop() {
-        setTimeout(function () {
-          c.a.classList.add('out');
-          setTimeout(function () { fill(c, true); c.a.classList.remove('out'); loop(); }, 380);
-        }, 3800 + j * 600 + Math.random() * 3000);
-      })();
+    var all = (d.items || []).filter(function (it) { return it.thumb && it.priceString && it.price >= 10; });
+    // One seller often posts twenty things in a row: walk the page in strides, one pick per neighbourhood first.
+    all = all.map(function (_, i) { return all[(i * 41) % all.length]; }).filter(function (it, i, a) { return a.indexOf(it) === i; });
+    var seen = {}, items = all.filter(function (it) { var k = (it.location || '').toLowerCase(); return !seen[k] && (seen[k] = 1); });
+    all.forEach(function (it) { if (items.length < SPOTS.length && items.indexOf(it) < 0) items.push(it); });
+    SPOTS.forEach(function (s, i) {
+      var it = items[i]; if (!it) return;
+      var f = document.createElement('figure'), img = new Image(), b = document.createElement('figcaption');
+      f.className = 'float d' + s[3];
+      f.style.cssText = '--x:' + s[0] + '%;--y:' + s[1] + '%;--w:' + s[2] + 'px;--tilt:' + s[4] + 'deg;--dl:-' + i * 1.3 + 's';
+      img.alt = ''; img.decoding = 'async'; img.src = it.thumb.replace('_300x300', '_600x450');
+      img.onload = function () { f.classList.add('in'); }; img.onerror = function () { f.remove(); };
+      b.textContent = it.priceString; f.append(img, b); sky.appendChild(f);
     });
   }).catch(function () {});
-})();
-
-// Hero parallax: the listing drifts at 0.45, the copy lifts at 0.2 and fades. Off under reduced motion.
-(function () {
-  var bg = document.querySelector('.hero-bg'), copy = document.querySelector('.hero .inner');
-  if (!bg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var t = 0;
-  addEventListener('scroll', function () {
-    if (t) return;
-    t = requestAnimationFrame(function () {
-      t = 0; var y = scrollY, h = innerHeight; if (y > h * 1.2) return;
-      bg.style.setProperty('--py', (y * .45) + 'px');
-      copy.style.transform = 'translate3d(0,' + (y * .2) + 'px,0)'; copy.style.opacity = Math.max(0, 1 - y / (h * .7));
-    });
-  }, { passive: true });
 })();
