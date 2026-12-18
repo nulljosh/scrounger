@@ -160,7 +160,9 @@ struct ResultsList: View {
 
     @ViewBuilder private var statusOverlay: some View {
         if model.isLoading {
-            ProgressView()
+            // First search: grey rows the shape of real ones, so the list never sits blank.
+            // A refine keeps the old rows under a spinner.
+            if listings.isEmpty { PlaceholderRows() } else { ProgressView() }
         } else if listings.isEmpty {
             if savedOnly != nil {
                 ContentUnavailableView("Nothing saved yet", systemImage: "star",
@@ -170,5 +172,33 @@ struct ResultsList: View {
                                        systemImage: "magnifyingglass")
             }
         }
+    }
+}
+
+/// Grey stand-ins with ListingRow's geometry (84pt thumbnail, price, title, place), shown while
+/// the first search runs. Hidden from VoiceOver: the loading state is announced by the list itself.
+struct PlaceholderRows: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(0..<8, id: \.self) { _ in
+                HStack(alignment: .top, spacing: 12) {
+                    RoundedRectangle(cornerRadius: 8, style: .continuous).fill(.quaternary)
+                        .frame(width: 84, height: 84)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Capsule().fill(.quaternary).frame(width: 72, height: 16)
+                        Capsule().fill(.quaternary).frame(maxWidth: 220).frame(height: 12)
+                        Capsule().fill(.quaternary).frame(width: 120, height: 10)
+                    }
+                    .padding(.top, 4)
+                    Spacer(minLength: 0)
+                }
+                .padding(.vertical, 6)
+                .padding(.horizontal, 20)
+            }
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background(.background)
+        .accessibilityHidden(true)
     }
 }

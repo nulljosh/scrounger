@@ -265,6 +265,33 @@ function drawMap() {
   box.replaceChildren(grid, credit);
 }
 
+// Desktop: once the page scrolls, the sticky header drops to its search row. The gap between 160 and 24
+// stops it flickering at the edge; a page too short to scroll past it never collapses.
+{
+  const head = document.querySelector("header");
+  const wide = matchMedia("(min-width:601px)");
+  addEventListener("scroll", () => {
+    const y = scrollY, room = document.documentElement.scrollHeight - innerHeight;
+    if (!wide.matches || room < 600) return head.classList.remove("compact");
+    if (y > 160) head.classList.add("compact");
+    else if (y < 24) head.classList.remove("compact");
+  }, { passive: true });
+}
+
+// Grey cards the shape of real ones while a search runs, so the grid never goes blank.
+// render() and every error path replace them.
+function placeholders(n = 8) {
+  return Array.from({ length: n }, () => {
+    const li = document.createElement("li");
+    li.className = "card ph";
+    li.setAttribute("aria-hidden", "true");
+    li.innerHTML = '<div class="ph-img"></div><div class="meta"><div class="ph-line w40"></div><div class="ph-line"></div><div class="ph-line w60"></div></div>';
+    return li;
+  });
+}
+// The same words in iOS, macOS and KMP: what to try next, not just "nothing".
+const NO_RESULTS = "No results. Try fewer or broader words, or another city.";
+
 function render(items, reset) {
   if (reset) { grid.replaceChildren(); shown = 0; results = items; }
   const next = results.slice(shown, shown + PAGE);
@@ -348,14 +375,14 @@ $("f").addEventListener("submit", async (e) => {
   if ($("hasPic").checked) p.set("hasPic", "1");
 
   status.textContent = "Searching…";
-  grid.replaceChildren();
+  grid.replaceChildren(...placeholders());
   $("more").hidden = true;
   try {
     const d = await (await fetch(`${API}/api/search?${p}`)).json();
-    if (d.error) { status.textContent = d.error; return; }
+    if (d.error) { grid.replaceChildren(); status.textContent = d.error; return; }
     status.textContent = d.total
       ? `${d.total.toLocaleString()} results in ${d.location?.city || $("city").value}`
-      : "No results.";
+      : NO_RESULTS;
     // Craigslist reposts the same ad many times; show each title, price and place once.
     const seen = new Set();
     render(d.items.filter((it) => { const k = `${it.title}|${it.price}|${it.location}`; return !seen.has(k) && seen.add(k); }), true);
@@ -364,6 +391,7 @@ $("f").addEventListener("submit", async (e) => {
     if (s) { s.newest = current.newest; s.fresh = 0; }
     searches.store();
   } catch {
+    grid.replaceChildren();
     status.textContent = "Couldn't reach the server.";
   }
 });

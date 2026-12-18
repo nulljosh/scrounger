@@ -62,13 +62,13 @@ Measured on the live web app (headless Chrome, 1280 and 390 wide, light and dark
 
 | Gap | Where it hurts | Size | Status |
 |---|---|---|---|
-| Phone header is 437px before the first card (72px tagline, controls wrap into 5 rows). Put the secondary buttons in one scrolling row and hide the tagline under 600px | web phone | S | open |
-| Detail on phone is a centred dialog with a ~150px lead photo. Make it a bottom sheet with a full-width lead photo | web phone | S | open |
-| Grid goes blank while searching ("Searching..." text only). Show plain grey placeholder cards until results land, clear them on error | web, iOS, macOS, KMP | S | open |
-| Empty result says only "No results." Add the next step (broaden the words or try another city). Same string in iOS, macOS and KMP | web, iOS, macOS, KMP | S | open |
-| Desktop sticky header is 253px tall with the tagline. Collapse to one row once the page scrolls | web desktop | S | open |
+| Phone header is 437px before the first card (72px tagline, controls wrap into 5 rows). Put the secondary buttons in one scrolling row and hide the tagline under 600px | web phone | S | done, 1.1.0 |
+| Detail on phone is a centred dialog with a ~150px lead photo. Make it a bottom sheet with a full-width lead photo | web phone | S | done, 1.1.0 |
+| Grid goes blank while searching ("Searching..." text only). Show plain grey placeholder cards until results land, clear them on error | web, iOS, macOS, KMP | S | done, 1.1.0 |
+| Empty result says only "No results." Add the next step (broaden the words or try another city). Same string in iOS, macOS and KMP | web, iOS, macOS, KMP | S | done, 1.1.0 |
+| Desktop sticky header is 253px tall with the tagline. Collapse to one row once the page scrolls | web desktop | S | done, 1.1.0 |
 
-Not yet compared against App Store screenshots this pass, so no competitor claims are made here. The service worker cache (web/sw.js, scrounger-v4) must be bumped with any app.js or app.css change.
+1.1.0 (2026-12-18) closed all five: phone header 437px to 301px, the desktop header 253px to 73px once scrolled, the detail a bottom sheet on phones, grey placeholder rows on every platform while a search runs, and "No results. Try fewer or broader words, or another city." everywhere. Compared the same day with the App Store screens of OfferUp, Facebook Marketplace, craigslist, Kijiji, Mercari, Depop and VarageSale: their search screens lead with the query and a row of filter chips, which Scrounger now matches on a phone. The service worker cache (web/sw.js, scrounger-v4) must be bumped with any app.js or app.css change.
 
 ## Stashed 2026-11-07
 - [ ] Next App Store version: the Mac 1.0.0 support and marketing URLs still point at curbfind.heyitsmejosh.com (heyitsmejosh.com lapsed, the link is dead; App Review can reject on it). Set both to https://scrounger.jaybulb.com in the new version's localizations. Live versions cannot be edited.

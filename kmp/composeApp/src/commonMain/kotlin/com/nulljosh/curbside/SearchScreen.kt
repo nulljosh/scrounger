@@ -1,6 +1,8 @@
 package com.nulljosh.curbside
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -8,13 +10,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
@@ -26,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -56,7 +60,7 @@ fun SearchScreen(modifier: Modifier = Modifier) {
             client.search(SearchFilters(query = query.trim(), city = city.trim().ifBlank { "vancouver" }, sort = sort))
                 .onSuccess { r ->
                     results = r.items
-                    status = if (r.total > 0) "${r.total} results in ${r.cityName ?: city}" else "No results."
+                    status = if (r.total > 0) "${r.total} results in ${r.cityName ?: city}" else "No results. Try fewer or broader words, or another city."
                 }
                 .onFailure { status = "Couldn't reach the server." }
             loading = false
@@ -101,7 +105,7 @@ fun SearchScreen(modifier: Modifier = Modifier) {
         Spacer(Modifier.height(8.dp))
 
         if (loading) {
-            CircularProgressIndicator(color = Curb)
+            PlaceholderRows()   // grey rows the shape of real ones, so the list never sits blank
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 items(results) { listing -> ListingRow(listing) }
@@ -126,4 +130,23 @@ private fun ListingRow(listing: Listing) {
         listing.dealReason?.let { Text(it, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Curb) }
     }
     HorizontalDivider()
+}
+
+/** Grey stand-ins with the result rows' shape (thumbnail, price, title, place) while a search runs. */
+@Composable
+private fun PlaceholderRows() {
+    val grey = Color.Gray.copy(alpha = 0.18f)
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        repeat(8) {
+            Row {
+                Box(Modifier.size(84.dp).clip(RoundedCornerShape(8.dp)).background(grey))
+                Spacer(Modifier.width(12.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
+                    Box(Modifier.width(72.dp).height(16.dp).clip(RoundedCornerShape(8.dp)).background(grey))
+                    Box(Modifier.width(200.dp).height(12.dp).clip(RoundedCornerShape(6.dp)).background(grey))
+                    Box(Modifier.width(120.dp).height(10.dp).clip(RoundedCornerShape(5.dp)).background(grey))
+                }
+            }
+        }
+    }
 }
