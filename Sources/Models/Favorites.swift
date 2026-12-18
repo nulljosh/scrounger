@@ -157,7 +157,7 @@ final class SearchModel: ObservableObject {
             let results = filters.sort == "deal" ? try await api.searchDeals(filters) : try await api.search(filters)
             listings = results.listings
             total = results.total
-            message = results.listings.isEmpty ? "No results." : nil
+            message = results.listings.isEmpty ? "No results. Try fewer or broader words, or another city." : nil
         } catch {
             listings = []
             total = 0
