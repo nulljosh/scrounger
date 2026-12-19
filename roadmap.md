@@ -83,7 +83,6 @@ Measured on the live web app (headless Chrome, 1280 and 390 wide, light and dark
 
 ## Ingested 2026-11-29
 - [ ] Needs thorough testing: posts loading, relevant/real/accurate/organized
-- [ ] UI pass (margin, padding, spacing)
 - [ ] Still needs a better name (was Curbfind)
 
 ## Ingested 2026-12-17

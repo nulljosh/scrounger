@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { rankByDeal, addDealReasons, rerankByValue, dropParts } from "./worker.js";
+import { rankByDeal, addDealReasons, rerankByValue, dropParts, dropRepeats } from "./worker.js";
 import worker from "./worker.js";
 
 // --- rankByDeal --------------------------------------------------------
@@ -338,4 +338,21 @@ test("dropParts catches seats, pumps and trailers but keeps a bike that comes wi
     { title: "Supercycle Mnt.bike, 24 inch" }, { title: "Trek FX 2, new tires and lights" }, { title: "2009 Corolla with new brakes, good tires" }];
   assert.deepEqual(dropParts(items, "bike").map((i) => i.title), ["Supercycle Mnt.bike, 24 inch", "Trek FX 2, new tires and lights", "2009 Corolla with new brakes, good tires"]);
   assert.deepEqual(dropParts(items, "car").map((i) => i.title).at(-1), "2009 Corolla with new brakes, good tires");
+});
+
+test("dropRepeats keeps one of each ad: same photo, or same words, price and place", () => {
+  const ad = { title: "Kids bicycle", price: 25, location: "Surrey", thumb: "a.jpg" };
+  const kept = dropRepeats([
+    { ...ad, id: 1 }, { ...ad, id: 2, thumb: "b.jpg" }, { ...ad, id: 3, title: "Bicycle for kids" },
+    { ...ad, id: 4, price: 30 }, { ...ad, id: 5, title: "Red bike", thumb: null }, { ...ad, id: 6, title: "Blue bike", thumb: null },
+  ]);
+  assert.deepEqual(kept.map((i) => i.id), [1, 4, 5, 6]);
+});
+
+test("addDealReasons leaves out reasons that are not reasons, and tells the model the real gap", async () => {
+  let prompt = "";
+  const env = { AI: { run: async (_, o) => { prompt = o.messages[0].content; return { response: '{"1":"Average price","2":"your phrase","3":"well below average"}' }; } } };
+  const out = await addDealReasons([1, 2, 3].map((id) => ({ id, title: "bike", price: 40, priceString: "$40", dealScore: 0.74 })), env);
+  assert.deepEqual(out.map((i) => i.dealReason), [undefined, undefined, "well below average"]);
+  assert.match(prompt, /\$40, 74% under the middle price/);
 });
