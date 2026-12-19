@@ -80,6 +80,17 @@ export function dropParts(items, query = "") {
   });
 }
 
+// Sellers post the same thing again and again: same photo, or same words, price and place. The first one stays.
+export function dropRepeats(items) {
+  const seen = new Set();
+  return items.filter((i) => {
+    const keys = [`${i.title}|${i.price}|${i.location}`, i.thumb && `${i.price}|${i.thumb}`].filter(Boolean);
+    const repeat = keys.some((k) => seen.has(k));
+    keys.forEach((k) => seen.add(k));
+    return !repeat;
+  });
+}
+
 const VALUE_POOL = 30;
 // ponytail: measured 2026-11-01 on a 20-listing pool: llama 3.2 3b about 1 s, qwen3 30b about 5 s with /no_think,
 // llama 3.1 8b about 8 s (dropped). The old 5 s cap timed every vote out, so deals fell back to price alone.
@@ -172,6 +183,9 @@ const MAX_REASON_LEN = 80;
 // One batched call covers the whole page instead of one call per listing.
 // Best-effort: a slow, failing, or misbehaving model just means no reasons,
 // never a broken search -- deal ranking above already stands on its own.
+// "average price" is no reason to buy, and "your phrase" is the prompt's own example coming back.
+const NOT_A_REASON = /^\W*(an? )?(average|typical|fair|normal|usual|regular)\b|^\W*your phrase/i;
+
 export async function addDealReasons(items, env) {
   const top = items.slice(0, 5).filter((i) => i.price != null);
   if (!top.length || !env.AI) return items;
@@ -181,13 +195,13 @@ export async function addDealReasons(items, env) {
   // its reply is only ever used as a display string keyed by an id we
   // already know about, matched against ids we sent, so the worst a hostile
   // title can do is waste the model's own output on a useless reason.
-  const list = top.map((i) => `${i.id}: "${i.title.slice(0, 200).replace(/"/g, "'")}" - ${i.priceString}`).join("\n");
+  const list = top.map((i) => `${i.id}: "${i.title.slice(0, 200).replace(/"/g, "'")}" - ${i.priceString}${i.dealScore > 0 ? `, ${Math.round(i.dealScore * 100)}% under the middle price of this search` : ""}`).join("\n");
   try {
     const res = await withTimeout(env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
       max_tokens: MAX_TOKENS,
       messages: [{
         role: "user",
-        content: `These are classifieds listings, cheapest-relative-to-market first. In one short punchy phrase each (under 8 words), say why it looks like a good deal. Reply with one JSON object keyed by the ids below and nothing else, like {"${top[0].id}": "half the usual price"}.\n\n${list}`,
+        content: `These are classifieds listings, cheapest-relative-to-market first. In one short punchy phrase each (under 8 words), say why it looks like a good deal, using only what is written here. Reply with one JSON object keyed by the ids below and nothing else, like {"${top[0].id}": "your phrase"}.\n\n${list}`,
       }],
     }));
     // Asked for a flat {"id": "reason"} map, but models routinely ignore that
@@ -204,7 +218,7 @@ export async function addDealReasons(items, env) {
     const reasons = {};
     const addReason = (id, reason) => {
       const key = String(id);
-      if (ids.has(key) && typeof reason === "string" && reason.trim()) {
+      if (ids.has(key) && typeof reason === "string" && reason.trim() && !NOT_A_REASON.test(reason)) {
         reasons[key] = reason.trim().slice(0, MAX_REASON_LEN);
       }
     };
@@ -248,7 +262,7 @@ async function search(url, env) {
   const payload = await res.json();
   if (payload.errors?.length) return json({ error: payload.errors[0].message }, 502);
   const decoded = decodeSearch(payload);
-  let items = decoded.items;
+  let items = dropRepeats(decoded.items);
   if (dealSort) {
     // Reasons come after the value vote, on the listings that survived it: written for the pre-vote top five,
     // they mostly landed on parts the vote then dropped. The fast 3b model keeps the extra wait near a second.

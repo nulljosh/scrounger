@@ -167,6 +167,7 @@ function card(item) {
     img.src = item.thumb;
     img.loading = "lazy";
     img.alt = "";
+    img.addEventListener("error", () => { const ph = document.createElement("div"); ph.className = "noimg"; ph.textContent = "No photo"; img.replaceWith(ph); });
     open.append(img);
   } else {
     const ph = document.createElement("div");
@@ -380,12 +381,15 @@ $("f").addEventListener("submit", async (e) => {
   try {
     const d = await (await fetch(`${API}/api/search?${p}`)).json();
     if (d.error) { grid.replaceChildren(); status.textContent = d.error; return; }
-    status.textContent = d.total
-      ? `${d.total.toLocaleString()} results in ${d.location?.city || $("city").value}`
-      : NO_RESULTS;
     // Craigslist reposts the same ad many times; show each title, price and place once.
     const seen = new Set();
-    render(d.items.filter((it) => { const k = `${it.title}|${it.price}|${it.location}`; return !seen.has(k) && seen.add(k); }), true);
+    const items = d.items.filter((it) => { const k = `${it.title}|${it.price}|${it.location}`; return !seen.has(k) && seen.add(k); });
+    // Craigslist hands over the first 360 only, so say how many are really here.
+    const place = (d.location?.city || $("city").value).replace(/(^|\s)[a-z]/g, (c) => c.toUpperCase());
+    status.textContent = !items.length ? NO_RESULTS
+      : items.length < d.total ? `${$("sort").value === "deal" ? "Best" : "First"} ${items.length.toLocaleString()} of ${d.total.toLocaleString()} listings in ${place}`
+      : `${items.length.toLocaleString()} ${items.length === 1 ? "listing" : "listings"} in ${place}`;
+    render(items, true);
     current = { params: p.toString(), newest: Math.max(0, ...d.items.map((it) => it.postedDate)) };
     const s = searches.all.find((x) => x.params === current.params);
     if (s) { s.newest = current.newest; s.fresh = 0; }
