@@ -105,3 +105,44 @@ test("report mails the developer, and rejects a bad posting id", async () => {
     globalThis.fetch = realFetch;
   }
 });
+
+test("a plain search returns one of each repeated ad, with city, offset and upstream total", async () => {
+  const raw = [
+    [1000, 0, 1, 5, "0:0~49~-123", "x", [10, "$5"], [13, "uuid-1"], "Cheap thing"],
+    [1001, 0, 1, 5, "0:0~49~-123", "x", [10, "$5"], [13, "uuid-2"], "Cheap thing"],
+    [1002, 0, 1, 9, "0:0~49~-123", "x", [10, "$9"], [13, "uuid-3"], "Other thing"],
+  ];
+  const real = globalThis.fetch;
+  const payload = { data: { items: raw, totalResultCount: raw.length, location: { city: "vancouver" }, decode: { minPostingId: 0, minPostedDate: 0, locationDescriptions: [] } } };
+  globalThis.fetch = async () => Response.json(payload);
+  try {
+    const res = await worker.fetch(new Request("https://x/api/search?city=vancouver"), makeEnv());
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.deepEqual(body.items.map((i) => i.id), [1000, 1002]);
+    assert.equal(body.total, 3, "total is Craigslist's own count, not the deduplicated one");
+    assert.equal(body.city, "vancouver");
+    assert.equal(body.offset, 0);
+  } finally {
+    globalThis.fetch = real;
+  }
+});
+
+test("opening a post sanitises its body and expands image tokens to full-size URLs", async () => {
+  let fetched = "";
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    fetched = String(url);
+    return Response.json({ data: { items: [{ id: 1000, body: "Sleek desk<br>\nPrice: $70", images: ["3:00J0J_abc"] }] } });
+  };
+  try {
+    const res = await worker.fetch(new Request("https://x/api/post/abc-uuid"), makeEnv());
+    assert.equal(res.status, 200);
+    assert.ok(fetched.includes("/abc-uuid?cc=US"), fetched);
+    const body = await res.json();
+    assert.equal(body.body, "Sleek desk\nPrice: $70");
+    assert.deepEqual(body.images, ["https://images.craigslist.org/00J0J_abc_600x450.jpg"]);
+  } finally {
+    globalThis.fetch = real;
+  }
+});
