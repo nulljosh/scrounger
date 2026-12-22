@@ -1,5 +1,6 @@
 # The iPhone app as the App Store wants it, built with the newest Xcode and not signed (artifact "store").
 # The certificates stay off GitHub: Joshua's Mac signs the result. Run by hand before a release.
+# Two jobs: the tests need macOS 26, the archive only needs Xcode 26. Upload nothing unless both are green.
 name: store
 on:
   workflow_dispatch:
@@ -16,16 +17,30 @@ jobs:
           curl -fsSL -o "$RUNNER_TEMP/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
           echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xg.zip" | shasum -a 256 -c
           unzip -q "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP"; echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
-      - name: Test on the Mac, then archive for iPhone
+      - name: Archive for iPhone
         run: |
           X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); echo "$X"; export DEVELOPER_DIR=$X
           xcodegen; mkdir -p out
-          xcodebuild test -scheme Scrounger -destination platform=macOS CODE_SIGNING_ALLOWED=NO > test.log 2>&1 || { grep -E 'error:|failed' test.log | sort -u | head -30; exit 1; }
-          grep -E 'Executed' test.log | tail -1
           xcodebuild archive -quiet -scheme Scrounger-iOS -configuration Release -destination "generic/platform=iOS" -archivePath build/ios.xcarchive COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E 'error:' build.log | sort -u | head -30; tail -5 build.log; exit 1; }
           ditto -c -k --keepParent build/ios.xcarchive/Products/Applications/*.app out/Scrounger-iOS.zip; ls -la out
       - uses: actions/upload-artifact@v4
         with: { name: store, path: out }
+  test:
+    runs-on: macos-26
+    timeout-minutes: 40
+    defaults: { run: { working-directory: . } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL -o "$RUNNER_TEMP/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xg.zip" | shasum -a 256 -c
+          unzip -q "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP"; echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: Test on the Mac
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); echo "$X"; export DEVELOPER_DIR=$X
+          xcodegen
+          xcodebuild test -scheme Scrounger -destination platform=macOS CODE_SIGNING_ALLOWED=NO > test.log 2>&1 || { grep -E 'error:|failed' test.log | sort -u | head -30; exit 1; }
+          grep -E 'Executed' test.log | tail -1
       - name: Pictures of the new screens
         run: |
           export DEVELOPER_DIR=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
