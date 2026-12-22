@@ -301,7 +301,9 @@ async function post(uuid) {
   const res = await fetch(`${SAPI}/${encodeURIComponent(uuid)}?cc=US&lang=en`, {
     headers: { "User-Agent": UA },
   });
-  const payload = await res.json();
+  // A non-JSON upstream reply (an HTML error page) must map to 502 like search does, not throw a bare 500.
+  const payload = await res.json().catch(() => null);
+  if (!payload) return json({ error: "upstream refused the post" }, 502);
   const item = payload.data?.items?.[0];
   if (!item) return json({ error: payload.errors?.[0]?.message || "not found" }, 404);
   return json({

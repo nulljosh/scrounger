@@ -128,6 +128,16 @@ test("a plain search returns one of each repeated ad, with city, offset and upst
   }
 });
 
+test("post lookup with a non-JSON upstream reply returns 502, not a crash", async () => {
+  const env = makeEnv();
+  await withFetch(async () => new Response("<html>Service Unavailable</html>", { status: 503 }), async () => {
+    const res = await worker.fetch(new Request("https://x/api/post/abc-uuid"), env);
+    assert.equal(res.status, 502);
+    const body = await res.json();
+    assert.equal(body.error, "upstream refused the post");
+  });
+});
+
 test("opening a post sanitises its body and expands image tokens to full-size URLs", async () => {
   let fetched = "";
   const real = globalThis.fetch;
