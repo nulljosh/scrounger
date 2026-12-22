@@ -156,3 +156,40 @@ test("opening a post sanitises its body and expands image tokens to full-size UR
     globalThis.fetch = real;
   }
 });
+
+test("paging asks Craigslist for the batch starting at the offset, 360 at a time", async () => {
+  let fetched = "";
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    fetched = String(url);
+    return Response.json({ data: { items: [], totalResultCount: 0, location: {}, decode: { minPostingId: 0, minPostedDate: 0, locationDescriptions: [] } } });
+  };
+  try {
+    const res = await worker.fetch(new Request("https://x/api/search?city=vancouver&offset=360"), makeEnv({ areaId: 54321 }));
+    assert.equal(res.status, 200);
+    assert.ok(fetched.includes("batch=54321-360-360-0-0"), fetched);
+    const body = await res.json();
+    assert.equal(body.offset, 360);
+  } finally {
+    globalThis.fetch = real;
+  }
+});
+
+test("/api/cities lists each area by slug, preferring the short name", async () => {
+  const areas = [
+    { Hostname: "vancouver", AreaID: 1, ShortDescription: "Vancouver", Description: "Vancouver BC" },
+    { Hostname: "boise", AreaID: 2, ShortDescription: "", Description: "Boise" },
+  ];
+  const real = globalThis.fetch;
+  globalThis.fetch = async () => Response.json(areas);
+  try {
+    const res = await worker.fetch(new Request("https://x/api/cities"), makeEnv());
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), [
+      { slug: "vancouver", name: "Vancouver" },
+      { slug: "boise", name: "Boise" },
+    ]);
+  } finally {
+    globalThis.fetch = real;
+  }
+});
