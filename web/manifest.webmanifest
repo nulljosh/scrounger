@@ -5,7 +5,7 @@
   "scope": "/app/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#ffca30",
+  "theme_color": "#e0560a",
   "description": "A faster way to browse local classifieds.",
   "icons": [
     {
