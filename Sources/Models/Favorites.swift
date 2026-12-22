@@ -19,6 +19,9 @@ final class Favorites: ObservableObject {
     @Published private(set) var searches: [SavedSearch] = []
     @Published private(set) var hidden: [String] = []
     @Published private(set) var blocked: [String] = []
+    /// Your plan for a saved listing, by its uuid.
+    @Published private(set) var plans: [String: Plan] = [:]
+    private static let plansKey = "scrounger.plans"
     private static let hiddenKey = "scrounger.hidden"
     private static let blockedKey = "scrounger.blocked"
 
@@ -28,6 +31,26 @@ final class Favorites: ObservableObject {
         searches = Self.load(Self.searchesKey)
         hidden = Self.load(Self.hiddenKey)
         blocked = Self.load(Self.blockedKey)
+        plans = UserDefaults.standard.data(forKey: Self.plansKey).flatMap { try? JSONDecoder().decode([String: Plan].self, from: $0) } ?? [:]
+    }
+
+    /// Planning to buy something keeps it: a plan on a listing that isn't saved saves it.
+    func set(_ plan: Plan, for listing: Listing) {
+        plans[listing.uuid] = plan
+        if !contains(listing) { toggle(listing) }
+        storePlans()
+    }
+
+    private func storePlans() {
+        if let data = try? JSONEncoder().encode(plans) { UserDefaults.standard.set(data, forKey: Self.plansKey) }
+    }
+
+    /// The check that runs while the app is closed. Returns what changed.
+    func check(api: CraigslistAPI) async -> [Alert] {
+        let before = items, old = searches
+        await countNew(api: api)
+        await recheck(api: api)
+        return Alert.make(before: before, after: items, searches: old, now: searches)
     }
 
     // MARK: Report and block (App Review 1.2). Kept on this device; each one is also mailed to the developer.
@@ -129,6 +152,11 @@ final class Favorites: ObservableObject {
     func toggle(_ listing: Listing) {
         if let i = items.firstIndex(where: { $0.id == listing.id }) {
             items.remove(at: i)
+            if let plan = plans.removeValue(forKey: listing.uuid) {
+                storePlans()
+                var over = plan; over.pickup = nil
+                Task { await Notices.remind(over, of: listing) }
+            }
         } else {
             items.insert(listing, at: 0)
         }

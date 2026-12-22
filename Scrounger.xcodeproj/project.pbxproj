@@ -7,7 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0411543B3BF0053CB5D4ED1D /* Shots.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8B544E4603611F6204F6821 /* Shots.swift */; };
 		081AF3FB4662924B86544D91 /* search-fixture.json in Resources */ = {isa = PBXBuildFile; fileRef = 0204A2C9ECA6E0A4EC24AC28 /* search-fixture.json */; };
+		08A04A54804500C344EC1AD1 /* Plan.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2CD2D5F04185518C5C04059 /* Plan.swift */; };
 		10302DC1B197CB35B277259A /* ScroungerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BB17E9D1D8506A1F49E1253 /* ScroungerApp.swift */; };
 		1FAAA613D2C1DCDC274F702C /* ResultsList.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1179F1248BA6A90D5978F82 /* ResultsList.swift */; };
 		21EC236F911330AC5B39AFFD /* Cities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A12A1D5B7FE9FAB458D6563 /* Cities.swift */; };
@@ -16,13 +18,18 @@
 		2E10B7A7C8D55E0F5BCEAC56 /* TermsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 507C9928C6FFC2DA3F708FE8 /* TermsView.swift */; };
 		33AACE0639FC281075D10021 /* TermsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 507C9928C6FFC2DA3F708FE8 /* TermsView.swift */; };
 		3BB233FDDF5BA0716E8BE05A /* FiltersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1173FF19047E7B7C89C3E0A /* FiltersView.swift */; };
+		3DC70DA5145B0345179F4653 /* PlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F92526ED1CB1DCFA64013E0 /* PlanView.swift */; };
 		42A2D10E9250B6F3963AC518 /* CraigslistAPITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B59621AC030F0A20E7D8CFF /* CraigslistAPITests.swift */; };
 		461210C5B0BC19BC7886A1B9 /* Listing.swift in Sources */ = {isa = PBXBuildFile; fileRef = C40A7AF37060F5CA28FE324A /* Listing.swift */; };
+		46156FC20D34DEB34F3D3336 /* Plan.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2CD2D5F04185518C5C04059 /* Plan.swift */; };
+		4698D0C2CF9DA865549F8000 /* PlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A4C08BF5CAE7A8B424DAC72 /* PlanTests.swift */; };
 		5D2BDAD4847CBE7B4FCD5C36 /* ListingDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9E7BA0D5952B506CC0B09D4 /* ListingDetailView.swift */; };
 		6AF504DE9A1FE9E5F425D43D /* Scrounger.entitlements in Resources */ = {isa = PBXBuildFile; fileRef = 3B7330D72993CBB5A1BB34E8 /* Scrounger.entitlements */; };
 		7363BD98F7975F8B65F57764 /* NearMe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97F21CC6C0FD8776251ACC0A /* NearMe.swift */; };
 		75C676C7231DBBA3190C3363 /* ListingRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECB516DFF3858571381DAB91 /* ListingRow.swift */; };
 		8218270996B70900BE51A650 /* Cities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A12A1D5B7FE9FAB458D6563 /* Cities.swift */; };
+		84928256E26A730C0146452C /* SearchIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AEDFB8AF7F469B3EF0D4839 /* SearchIntent.swift */; };
+		916D618D757BBC72316FB038 /* PlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F92526ED1CB1DCFA64013E0 /* PlanView.swift */; };
 		9177E21AB9DC04F16885FA81 /* ResultsList.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1179F1248BA6A90D5978F82 /* ResultsList.swift */; };
 		91C679E0B427249AF6B5C944 /* ScroungerMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71A1B521A43572E53E87571E /* ScroungerMacApp.swift */; };
 		93064B222140CDC398EC6D20 /* ListingRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECB516DFF3858571381DAB91 /* ListingRow.swift */; };
@@ -47,17 +54,28 @@
 			remoteGlobalIDString = D5806DA461DBF119395888A4;
 			remoteInfo = Scrounger;
 		};
+		F1D8A8C2A403912C1C5903BF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 31416875D76A6D58DAD612C4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 27ADABB1A54DA0E257B8A1E6;
+			remoteInfo = "Scrounger-iOS";
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		0204A2C9ECA6E0A4EC24AC28 /* search-fixture.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "search-fixture.json"; sourceTree = "<group>"; };
 		08C77CC0A0A44813878BA222 /* CraigslistAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CraigslistAPI.swift; sourceTree = "<group>"; };
 		0CC72BFECD12D88FAF5B4008 /* ModerationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModerationTests.swift; sourceTree = "<group>"; };
+		1A4C08BF5CAE7A8B424DAC72 /* PlanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanTests.swift; sourceTree = "<group>"; };
+		1AEDFB8AF7F469B3EF0D4839 /* SearchIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchIntent.swift; sourceTree = "<group>"; };
 		1B59621AC030F0A20E7D8CFF /* CraigslistAPITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CraigslistAPITests.swift; sourceTree = "<group>"; };
+		23386694A334C1DC9D306DA9 /* ScroungerUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ScroungerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2A12A1D5B7FE9FAB458D6563 /* Cities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cities.swift; sourceTree = "<group>"; };
 		3B7330D72993CBB5A1BB34E8 /* Scrounger.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Scrounger.entitlements; sourceTree = "<group>"; };
 		3D78095517FC4D1B9C251ECD /* Favorites.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Favorites.swift; sourceTree = "<group>"; };
 		507C9928C6FFC2DA3F708FE8 /* TermsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermsView.swift; sourceTree = "<group>"; };
+		6F92526ED1CB1DCFA64013E0 /* PlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanView.swift; sourceTree = "<group>"; };
 		71A1B521A43572E53E87571E /* ScroungerMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScroungerMacApp.swift; sourceTree = "<group>"; };
 		8BB17E9D1D8506A1F49E1253 /* ScroungerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScroungerApp.swift; sourceTree = "<group>"; };
 		97F21CC6C0FD8776251ACC0A /* NearMe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearMe.swift; sourceTree = "<group>"; };
@@ -69,7 +87,9 @@
 		D426AC55F03884D5D8976ACC /* ScroungerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ScroungerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D9E7BA0D5952B506CC0B09D4 /* ListingDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListingDetailView.swift; sourceTree = "<group>"; };
 		E03E520A518E7165B27C7CC0 /* Scrounger.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Scrounger.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E2CD2D5F04185518C5C04059 /* Plan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Plan.swift; sourceTree = "<group>"; };
 		ECB516DFF3858571381DAB91 /* ListingRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListingRow.swift; sourceTree = "<group>"; };
+		F8B544E4603611F6204F6821 /* Shots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shots.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -77,6 +97,7 @@
 			isa = PBXGroup;
 			children = (
 				8BB17E9D1D8506A1F49E1253 /* ScroungerApp.swift */,
+				1AEDFB8AF7F469B3EF0D4839 /* SearchIntent.swift */,
 			);
 			name = iOS;
 			path = Sources/iOS;
@@ -96,8 +117,17 @@
 				CB15C1E434F3E97A8289EBBE /* Scrounger-iOS.app */,
 				E03E520A518E7165B27C7CC0 /* Scrounger.app */,
 				D426AC55F03884D5D8976ACC /* ScroungerTests.xctest */,
+				23386694A334C1DC9D306DA9 /* ScroungerUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		786FD2EB93A7884BBEB44758 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				F8B544E4603611F6204F6821 /* Shots.swift */,
+			);
+			path = UITests;
 			sourceTree = "<group>";
 		};
 		80E7A3FF7D837E3F95C1393B /* Sources */ = {
@@ -127,6 +157,7 @@
 				9BA0A9B52CBAB69F09690BAC /* Resources */,
 				80E7A3FF7D837E3F95C1393B /* Sources */,
 				F5D49A422B25479CD890B548 /* Tests */,
+				786FD2EB93A7884BBEB44758 /* UITests */,
 				44EB900792EA418A791DFF3F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -137,6 +168,7 @@
 				C1173FF19047E7B7C89C3E0A /* FiltersView.swift */,
 				D9E7BA0D5952B506CC0B09D4 /* ListingDetailView.swift */,
 				ECB516DFF3858571381DAB91 /* ListingRow.swift */,
+				6F92526ED1CB1DCFA64013E0 /* PlanView.swift */,
 				D1179F1248BA6A90D5978F82 /* ResultsList.swift */,
 				507C9928C6FFC2DA3F708FE8 /* TermsView.swift */,
 			);
@@ -148,6 +180,7 @@
 			children = (
 				1B59621AC030F0A20E7D8CFF /* CraigslistAPITests.swift */,
 				0CC72BFECD12D88FAF5B4008 /* ModerationTests.swift */,
+				1A4C08BF5CAE7A8B424DAC72 /* PlanTests.swift */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -160,6 +193,7 @@
 				3D78095517FC4D1B9C251ECD /* Favorites.swift */,
 				C40A7AF37060F5CA28FE324A /* Listing.swift */,
 				97F21CC6C0FD8776251ACC0A /* NearMe.swift */,
+				E2CD2D5F04185518C5C04059 /* Plan.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -184,6 +218,24 @@
 			productName = "Scrounger-iOS";
 			productReference = CB15C1E434F3E97A8289EBBE /* Scrounger-iOS.app */;
 			productType = "com.apple.product-type.application";
+		};
+		658AAC06C56094FB446C7603 /* ScroungerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5ED4FAB3D1240CA9FDF77F67 /* Build configuration list for PBXNativeTarget "ScroungerUITests" */;
+			buildPhases = (
+				D363CE33C84EBF1D44DC1D12 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3D711B796D11720E4B060AD6 /* PBXTargetDependency */,
+			);
+			name = ScroungerUITests;
+			packageProductDependencies = (
+			);
+			productName = ScroungerUITests;
+			productReference = 23386694A334C1DC9D306DA9 /* ScroungerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 		9824C32B82B60CFBE7CFB8C4 /* ScroungerTests */ = {
 			isa = PBXNativeTarget;
@@ -234,6 +286,10 @@
 					27ADABB1A54DA0E257B8A1E6 = {
 						DevelopmentTeam = QMM486NPYC;
 					};
+					658AAC06C56094FB446C7603 = {
+						DevelopmentTeam = QMM486NPYC;
+						TestTargetID = 27ADABB1A54DA0E257B8A1E6;
+					};
 					9824C32B82B60CFBE7CFB8C4 = {
 						DevelopmentTeam = QMM486NPYC;
 					};
@@ -258,6 +314,7 @@
 			targets = (
 				D5806DA461DBF119395888A4 /* Scrounger */,
 				27ADABB1A54DA0E257B8A1E6 /* Scrounger-iOS */,
+				658AAC06C56094FB446C7603 /* ScroungerUITests */,
 				9824C32B82B60CFBE7CFB8C4 /* ScroungerTests */,
 			);
 		};
@@ -306,9 +363,19 @@
 				24B1045BFA24BC3BBA4E7A04 /* ListingDetailView.swift in Sources */,
 				93064B222140CDC398EC6D20 /* ListingRow.swift in Sources */,
 				7363BD98F7975F8B65F57764 /* NearMe.swift in Sources */,
+				46156FC20D34DEB34F3D3336 /* Plan.swift in Sources */,
+				3DC70DA5145B0345179F4653 /* PlanView.swift in Sources */,
 				1FAAA613D2C1DCDC274F702C /* ResultsList.swift in Sources */,
 				91C679E0B427249AF6B5C944 /* ScroungerMacApp.swift in Sources */,
 				33AACE0639FC281075D10021 /* TermsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D363CE33C84EBF1D44DC1D12 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0411543B3BF0053CB5D4ED1D /* Shots.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -324,8 +391,11 @@
 				5D2BDAD4847CBE7B4FCD5C36 /* ListingDetailView.swift in Sources */,
 				75C676C7231DBBA3190C3363 /* ListingRow.swift in Sources */,
 				EA38DBC524CBCA51F278B884 /* NearMe.swift in Sources */,
+				08A04A54804500C344EC1AD1 /* Plan.swift in Sources */,
+				916D618D757BBC72316FB038 /* PlanView.swift in Sources */,
 				9177E21AB9DC04F16885FA81 /* ResultsList.swift in Sources */,
 				10302DC1B197CB35B277259A /* ScroungerApp.swift in Sources */,
+				84928256E26A730C0146452C /* SearchIntent.swift in Sources */,
 				2E10B7A7C8D55E0F5BCEAC56 /* TermsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -336,12 +406,18 @@
 			files = (
 				42A2D10E9250B6F3963AC518 /* CraigslistAPITests.swift in Sources */,
 				E243D4CE2D880B8C3EB06FBA /* ModerationTests.swift in Sources */,
+				4698D0C2CF9DA865549F8000 /* PlanTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		3D711B796D11720E4B060AD6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 27ADABB1A54DA0E257B8A1E6 /* Scrounger-iOS */;
+			targetProxy = F1D8A8C2A403912C1C5903BF /* PBXContainerItemProxy */;
+		};
 		C70D426831D5696043BA6FB3 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = D5806DA461DBF119395888A4 /* Scrounger */;
@@ -350,6 +426,24 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		087FC1F03252FB767911726A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nulljosh.curbside.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "Scrounger-iOS";
+			};
+			name = Release;
+		};
 		177E53B77974D434815202A8 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -425,7 +519,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 202610312040;
+				CURRENT_PROJECT_VERSION = 202612221500;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = QMM486NPYC;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -438,7 +532,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -482,7 +576,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 202610312040;
+				CURRENT_PROJECT_VERSION = 202612221500;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = QMM486NPYC;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -501,7 +595,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -587,9 +681,36 @@
 			};
 			name = Release;
 		};
+		EF585F2EE361A4E3C7830C82 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nulljosh.curbside.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "Scrounger-iOS";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		5ED4FAB3D1240CA9FDF77F67 /* Build configuration list for PBXNativeTarget "ScroungerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EF585F2EE361A4E3C7830C82 /* Debug */,
+				087FC1F03252FB767911726A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		6EFBD0D5E4A1CB2D1131CAA4 /* Build configuration list for PBXProject "Scrounger" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

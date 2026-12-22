@@ -1,13 +1,28 @@
+import BackgroundTasks
 import SwiftUI
 
 @main
 struct ScroungerApp: App {
     @StateObject private var favorites = Favorites()
+    @Environment(\.scenePhase) private var phase
+    static let check = "com.nulljosh.curbside.check"
 
     var body: some Scene {
         WindowGroup {
             RootView().environmentObject(favorites).modifier(TermsGate())
         }
+        .onChange(of: phase) { if phase == .background { Self.plan() } }
+        .backgroundTask(.appRefresh(Self.check)) { [favorites] in
+            await Self.plan()
+            await Notices.send(await favorites.check(api: CraigslistAPI()))
+        }
+    }
+
+    /// Asks iOS for a quiet check in an hour or more. iOS picks the moment.
+    @MainActor static func plan() {
+        let r = BGAppRefreshTaskRequest(identifier: check)
+        r.earliestBeginDate = .now.addingTimeInterval(3600)
+        try? BGTaskScheduler.shared.submit(r)
     }
 }
 
@@ -16,13 +31,25 @@ struct RootView: View {
     @EnvironmentObject private var favorites: Favorites
     @State private var selection: Listing?
     @State private var showingFilters = false
+    @ObservedObject private var asked = Asked.shared
+    @State private var tab = 0
 
     var body: some View {
-        TabView {
+        TabView(selection: $tab) {
             NavigationStack { browse }
-                .tabItem { Label("Browse", systemImage: "magnifyingglass") }
+                .tabItem { Label("Browse", systemImage: "magnifyingglass") }.tag(0)
             NavigationStack { saved }
-                .tabItem { Label("Saved", systemImage: "star") }
+                .tabItem { Label("Saved", systemImage: "star") }.tag(1)
+        }
+        .task(id: asked.query) {
+            guard let q = asked.query else { return }
+            asked.query = nil; tab = 0
+            model.filters.query = q
+            await model.run()
+        }
+        // Asked once there is something to be told about, never on the first launch.
+        .onChange(of: favorites.items.count + favorites.searches.count) { old, new in
+            if new > old { Task { _ = await Notices.allowed() } }
         }
     }
 

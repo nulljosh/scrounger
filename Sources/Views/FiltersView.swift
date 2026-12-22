@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct FiltersView: View {
+@MainActor struct FiltersView: View {
     @Binding var filters: SearchFilters
     var onSearch: () -> Void
 

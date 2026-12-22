@@ -17,6 +17,9 @@ struct ListingDetailView: View {
                 gallery
                 header
                 if let detail, !detail.attributes.isEmpty { attributes(detail) }
+                if favorites.contains(listing) { PlanView(listing: listing) } else {
+                    Button("Plan this buy", systemImage: "checklist") { favorites.set(Plan(), for: listing) }.buttonStyle(.borderedProminent)
+                }
                 bodyText
                 if let link = detail?.url ?? listing.url {
                     Link("View original posting", destination: link)

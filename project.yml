@@ -9,7 +9,7 @@ settings:
     DEVELOPMENT_TEAM: QMM486NPYC
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "1.1.0"
-    CURRENT_PROJECT_VERSION: "202610312040"
+    CURRENT_PROJECT_VERSION: "202612221500"
 targets:
   Scrounger:
     type: application
@@ -54,6 +54,13 @@ targets:
         # INFOPLIST_KEY_* can express it; without it the app runs letterboxed.
         INFOPLIST_FILE: Scrounger-iOS-Info.plist
         CODE_SIGN_ENTITLEMENTS: Scrounger-iOS.entitlements
+  ScroungerUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [UITests]
+    settings: {base: {GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.curbside.uitests, TEST_TARGET_NAME: Scrounger-iOS}}
+    dependencies: [{target: Scrounger-iOS}]
   ScroungerTests:
     type: bundle.unit-test
     platform: macOS
@@ -66,3 +73,10 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
     dependencies:
       - target: Scrounger
+schemes:
+  Scrounger-iOS:
+    build: {targets: {Scrounger-iOS: all, ScroungerUITests: [test]}}
+    test: {targets: [ScroungerUITests]}
+  Scrounger:
+    build: {targets: {Scrounger: all, ScroungerTests: [test]}}
+    test: {targets: [ScroungerTests]}
