@@ -181,7 +181,7 @@ function card(item) {
   // textContent throughout: every string below is written by a stranger.
   const price = document.createElement("span");
   price.className = "price";
-  price.textContent = item.priceString || "—";
+  price.textContent = item.priceString || "No price";
   const title = document.createElement("span");
   title.className = "title";
   title.textContent = item.title;
