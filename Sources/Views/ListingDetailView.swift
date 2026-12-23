@@ -30,6 +30,9 @@ struct ListingDetailView: View {
             .frame(maxWidth: 700, alignment: .leading)
         }
         .navigationTitle(listing.title)
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
         .toolbar {
             ToolbarItem {
                 if let link = detail?.url ?? listing.url {
@@ -78,7 +81,7 @@ struct ListingDetailView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(listing.priceString ?? "—").font(.title2.weight(.bold))
+            Text(listing.priceString ?? "No price").font(.title2.weight(.bold))
             Text(listing.title).font(.headline)
             if let place = detail?.location ?? listing.location {
                 Text(place).font(.subheadline).foregroundStyle(.secondary)
@@ -112,7 +115,9 @@ struct ListingDetailView: View {
         if kind == "block" { favorites.block(listing) } else { favorites.hide(listing) }
         let api = api, listing = listing
         Task { await api.report(listing, kind: kind, reason: reason) }
-        dismiss()
+        #if os(iOS)
+        dismiss() // On the Mac this would close the window; its detail column clears itself.
+        #endif
     }
 
     private func load() async {

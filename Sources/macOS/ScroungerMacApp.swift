@@ -46,8 +46,9 @@ struct MacRootView: View {
     }
 
     @ViewBuilder private var detail: some View {
-        if let selection {
-            ListingDetailView(listing: selection)
+        if let selection, !favorites.isHidden(selection) {
+            // A fresh view per listing: otherwise the last one's photos and text stay on screen.
+            ListingDetailView(listing: selection).id(selection.id)
         } else {
             ContentUnavailableView("Pick a listing", systemImage: "sidebar.right")
         }

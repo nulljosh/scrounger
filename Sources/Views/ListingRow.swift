@@ -26,7 +26,7 @@ struct ListingRow: View {
 
     private var details: some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text(listing.priceString ?? "—").font(.headline)
+            Text(listing.priceString ?? "No price").font(.headline)
             Text(listing.title).font(.subheadline).lineLimit(2)
             Text(subtitle).font(.caption).foregroundStyle(.secondary)
             if listing.gone == true {

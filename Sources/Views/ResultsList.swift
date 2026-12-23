@@ -145,7 +145,7 @@ struct ResultsList: View {
                                 placeholder: { Rectangle().fill(.quaternary) }
                                 .frame(width: 112, height: 84)
                                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            Text(listing.priceString ?? "—").font(.subheadline.weight(.semibold))
+                            Text(listing.priceString ?? "No price").font(.subheadline.weight(.semibold))
                         }
                     }
                     .buttonStyle(.plain)
@@ -167,6 +167,12 @@ struct ResultsList: View {
             if savedOnly != nil {
                 ContentUnavailableView("Nothing saved yet", systemImage: "star",
                                        description: Text("Tap the star on a listing to keep it here."))
+            } else if model.failed {
+                ContentUnavailableView {
+                    Label(model.message ?? "Couldn't load listings.", systemImage: "exclamationmark.triangle")
+                } actions: {
+                    Button("Try again") { Task { await model.run() } }
+                }
             } else {
                 ContentUnavailableView(model.message ?? "Search to begin.",
                                        systemImage: "magnifyingglass")
