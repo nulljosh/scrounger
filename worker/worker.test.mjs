@@ -175,6 +175,24 @@ test("paging asks Craigslist for the batch starting at the offset, 360 at a time
   }
 });
 
+test("a typed search is sent to Craigslist with its words and category intact", async () => {
+  let fetched = "";
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    fetched = String(url);
+    return Response.json({ data: { items: [], totalResultCount: 0, location: {}, decode: { minPostingId: 0, minPostedDate: 0, locationDescriptions: [] } } });
+  };
+  try {
+    const res = await worker.fetch(new Request("https://x/api/search?city=vancouver&q=bike"), makeEnv({ areaId: 54321 }));
+    assert.equal(res.status, 200);
+    assert.ok(fetched.includes("query=bike"), fetched);
+    assert.ok(fetched.includes("searchPath=sss"), fetched);
+    assert.ok(fetched.includes("batch=54321-0-360-0-0"), fetched);
+  } finally {
+    globalThis.fetch = real;
+  }
+});
+
 test("/api/cities lists each area by slug, preferring the short name", async () => {
   const areas = [
     { Hostname: "vancouver", AreaID: 1, ShortDescription: "Vancouver", Description: "Vancouver BC" },
