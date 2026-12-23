@@ -32,7 +32,7 @@ struct ResultsCard: View {
             case .success(let r):
                 Text("\(r.total) results in \(r.cityName ?? city)")
                 ForEach(r.listings.prefix(8)) { l in
-                    Text("\(l.priceString ?? "—") · \(l.title)")
+                    Text("\(l.priceString ?? "No price") · \(l.title)")
                 }
             case .failure(let error):
                 Text("Error: \(error.localizedDescription)")

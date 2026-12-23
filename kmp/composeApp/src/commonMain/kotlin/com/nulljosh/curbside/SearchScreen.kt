@@ -118,7 +118,7 @@ fun SearchScreen(modifier: Modifier = Modifier) {
 private fun ListingRow(listing: Listing) {
     Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
         Row {
-            Text(listing.priceString ?: "—", fontWeight = FontWeight.Bold, color = Curb)
+            Text(listing.priceString ?: "No price", fontWeight = FontWeight.Bold, color = Curb)
             Spacer(Modifier.width(8.dp))
             Text(listing.title, fontSize = 14.sp)
         }
