@@ -34,28 +34,36 @@ strong { color: var(--text); }
 <body>
 <div class="container">
   <h1>Privacy Policy</h1>
-  <p class="updated">Scrounger &middot; Last updated 5 September 2026</p>
+  <p class="updated">Scrounger &middot; Last updated December 23, 2026</p>
 
-  <p><strong>Scrounger has no accounts, no sign-in, no analytics and no advertising.
-  Nothing about you is collected, stored or sold.</strong> The app is not able to identify
-  you, because it never asks who you are.</p>
+  <p><strong>Scrounger has no accounts, no sign-in and no advertising.</strong> It never asks who
+  you are.</p>
 
   <h2>What leaves your device</h2>
-  <p>Only your search terms and filters -- city, category, price range, keywords -- sent
-  directly to Craigslist's own public search API (or, on the web, relayed through our
-  Cloudflare Worker to work around browser CORS restrictions). No account, no device
-  fingerprint, no location beyond the city you typed, no history of past searches.</p>
+  <p>Your search: city, category, price range and keywords. It goes to Craigslist, either straight
+  from the app or through our own server on Cloudflare. The server passes it on, and for deals it
+  shows the listings to an AI model on Cloudflare to rank them. It doesn't keep a record of who
+  searched for what.</p>
+  <p>If you report or block a post, the post's title, link and your reason are emailed to us through
+  Resend so we can look at it.</p>
 
-  <h2>What is kept</h2>
-  <p>Nothing on any server. Search results are fetched fresh each time and never stored.
-  Listings you star as saved, and your last-used city and filters, are stored on your
-  device only (localStorage on web, on-device storage on iOS/macOS), and are removed when
-  you delete the app or clear site data.</p>
+  <h2>Your location</h2>
+  <p>Only if you press Near me and allow it. The apps work out the nearest city on your device and
+  send the location nowhere. The website sends it once to our server, which answers with the nearest
+  city and doesn't keep it.</p>
+
+  <h2>What stays on your device</h2>
+  <p>Saved listings and searches, your notes, offers and pickup times, and your last city and
+  filters. Alerts are worked out on your device too. Delete the app or clear the site's data and
+  they're gone.</p>
 
   <h2>Third parties</h2>
-  <p>Craigslist receives your search terms when a request reaches its API, and handles
-  that request under its own privacy policy. Opening a listing to reply takes you to
-  Craigslist's own site. Scrounger shares nothing with them beyond the search itself.</p>
+  <p>Craigslist handles searches, photos and listings under its own privacy policy, and opening a
+  listing takes you to its site. Maps on the website come from OpenStreetMap. Both see your IP
+  address, like any website. The website counts visits with Cloudflare Web Analytics, which uses no
+  cookies and doesn't follow you to other sites. The apps have no analytics.</p>
+  <p>If you sign up for news by email, we keep your address until you unsubscribe. Resend sends the
+  emails.</p>
 
   <h2>Children</h2>
   <p>The app collects no personal information from anyone, including children under 13.</p>
@@ -63,6 +71,9 @@ strong { color: var(--text); }
   <h2>Changes</h2>
   <p>If this policy changes, the revised version will be posted on this page with a new
   date above.</p>
+
+  <h2>Contact</h2>
+  <p><a href="mailto:info@jaybulb.com">info@jaybulb.com</a></p>
 
   <p class="back"><a href="/">&larr; Back to Scrounger</a></p>
 </div>
