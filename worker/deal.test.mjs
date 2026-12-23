@@ -331,6 +331,7 @@ test("dropParts removes accessories and wanted ads unless the query asks for the
   assert.deepEqual(dropParts(items, "bike").map((i) => i.title), ["Trek 820 bike"]);
   assert.equal(dropParts(items, "bike rack").length, 2);
   assert.equal(dropParts(items, "").length, 4);
+  assert.equal(dropParts(items, null).length, 4, "no q parameter arrives as null, not an empty string");
 });
 
 test("dropParts catches seats, pumps and trailers but keeps a bike that comes with new tires", () => {

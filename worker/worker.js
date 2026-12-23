@@ -72,7 +72,7 @@ const PARTS = /\b(pedals?|racks?|stems?|derailleurs?|chains?|cranks?|cassettes?|
 // "new tires and lights", "with rack": a feature of the thing itself, not a part for sale (Vancouver cars and bikes, 2026-11-01).
 const FEATURE = /\b(new|with|w\/|incl|including|includes|plus|good|great)\b[^,.;:|]*$/i;   // anywhere earlier in the same clause
 export function dropParts(items, query = "") {
-  const q = String(query).toLowerCase();
+  const q = String(query ?? "").toLowerCase();
   if (!q.trim()) return items;
   return items.filter((i) => {
     const t = String(i.title);
