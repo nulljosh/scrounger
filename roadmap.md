@@ -70,6 +70,13 @@ Measured on the live web app (headless Chrome, 1280 and 390 wide, light and dark
 
 1.1.0 (2026-12-18) closed all five: phone header 437px to 301px, the desktop header 253px to 73px once scrolled, the detail a bottom sheet on phones, grey placeholder rows on every platform while a search runs, and "No results. Try fewer or broader words, or another city." everywhere. Compared the same day with the App Store screens of OfferUp, Facebook Marketplace, craigslist, Kijiji, Mercari, Depop and VarageSale: their search screens lead with the query and a row of filter chips, which Scrounger now matches on a phone. The service worker cache (web/sw.js, scrounger-v4) must be bumped with any app.js or app.css change.
 
+### iPhone and Mac code review (2026-12-22, read only, not run on a device)
+
+- Mac: picking a second listing kept the first one's photos and text. Report or Block could close the window. Both fixed in code.
+- iPhone: going back from a listing searched again, and leaving mid-search could show an error. A search from Siri or Shortcuts could cancel itself. Filter boxes had no names. All fixed in code.
+- Both: a failed search now offers "Try again", and a listing with no price says "No price".
+- [ ] Still to do: build both apps and walk through search, filters, detail, report, block, saved and map on a real iPhone and Mac.
+
 ## Stashed 2026-11-07
 - [ ] Next App Store version: the Mac 1.0.0 support and marketing URLs still point at curbfind.heyitsmejosh.com (heyitsmejosh.com lapsed, the link is dead; App Review can reject on it). Set both to https://scrounger.jaybulb.com in the new version's localizations. Live versions cannot be edited.
 

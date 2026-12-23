@@ -172,23 +172,32 @@ final class SearchModel: ObservableObject {
     @Published private(set) var total = 0
     @Published private(set) var isLoading = false
     @Published private(set) var message: String?
+    @Published private(set) var failed = false
+    private var latest = 0
 
     private let api: CraigslistAPI
 
     init(api: CraigslistAPI = CraigslistAPI()) { self.api = api }
 
+    /// Only the newest search may change the screen, and one cut short by leaving it is not an error.
     func run() async {
+        latest += 1
+        let mine = latest
         isLoading = true
         message = nil
-        defer { isLoading = false }
+        failed = false
+        defer { if mine == latest { isLoading = false } }
         do {
             let results = filters.sort == "deal" ? try await api.searchDeals(filters) : try await api.search(filters)
+            guard mine == latest else { return }
             listings = results.listings
             total = results.total
             message = results.listings.isEmpty ? "No results. Try fewer or broader words, or another city." : nil
         } catch {
+            guard mine == latest, !Task.isCancelled else { return }
             listings = []
             total = 0
+            failed = true
             message = error.localizedDescription
         }
     }

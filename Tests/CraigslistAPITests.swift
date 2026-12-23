@@ -125,6 +125,17 @@ final class CraigslistAPITests: XCTestCase {
         XCTAssertEqual(f.label, "For sale in vancouver")
     }
 
+    /// Opening a listing mid-search cancels the search; that must not show up as an error.
+    @MainActor func testACancelledSearchIsNotAnError() async {
+        let model = SearchModel()
+        let search = Task { await model.run() }
+        search.cancel()
+        await search.value
+        XCTAssertNil(model.message)
+        XCTAssertFalse(model.failed)
+        XCTAssertFalse(model.isLoading)
+    }
+
     /// Worker URLs arrive finished, sapi ids arrive bare. Both must end with exactly one size.
     func testImageSizeSuffixIsNotDoubled() {
         XCTAssertEqual(Listing.base("https://images.craigslist.org/00v0v_abc_600x450.jpg"), "https://images.craigslist.org/00v0v_abc")

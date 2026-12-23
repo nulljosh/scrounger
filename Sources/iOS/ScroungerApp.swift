@@ -45,7 +45,8 @@ struct RootView: View {
             guard let q = asked.query else { return }
             asked.query = nil; tab = 0
             model.filters.query = q
-            await model.run()
+            // Its own task: clearing asked.query above cancels this one.
+            Task { await model.run() }
         }
         // Asked once there is something to be told about, never on the first launch.
         .onChange(of: favorites.items.count + favorites.searches.count) { old, new in
@@ -60,7 +61,8 @@ struct RootView: View {
             .navigationDestination(item: $selection) { ListingDetailView(listing: $0) }
             .searchable(text: $model.filters.query, prompt: "Search listings")
             .onSubmit(of: .search) { Task { await model.run() } }
-            .task { await model.run() }
+            // Runs again on every return from a listing, so keep the results already there.
+            .task { if model.listings.isEmpty { await model.run() } }
             .toolbar { filterButton }
             .sheet(isPresented: $showingFilters) { filterSheet }
     }

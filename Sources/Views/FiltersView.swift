@@ -32,15 +32,15 @@ import SwiftUI
                         Text(city.name).tag(city.slug)
                     }
                 }
-                TextField("Postal", text: $filters.postal, prompt: Text("Postal or ZIP"))
-                TextField("Radius", text: $filters.distance, prompt: Text("km"))
+                field("Postal", text: $filters.postal, prompt: "Postal or ZIP")
+                field("Radius", text: $filters.distance, prompt: "km", number: true)
             }
             Section("What") {
                 Picker("Category", selection: $filters.category) {
                     ForEach(Category.all) { Text($0.name).tag($0.id) }
                 }
-                TextField("Min price", text: $filters.minPrice, prompt: Text("$0"))
-                TextField("Max price", text: $filters.maxPrice, prompt: Text("Any"))
+                field("Min price", text: $filters.minPrice, prompt: "$0", number: true)
+                field("Max price", text: $filters.maxPrice, prompt: "Any", number: true)
                 Toggle("Has photo", isOn: $filters.hasPhoto)
                 Picker("Sort", selection: $filters.sort) {
                     ForEach(SearchFilters.sorts, id: \.0) { Text($0.1).tag($0.0) }
@@ -56,6 +56,19 @@ import SwiftUI
         .formStyle(.grouped)
         .onSubmit(onSearch)
         .task { cities = await City.load() }
+    }
+
+    /// The Mac form draws a field's name beside it. iPhone shows only the prompt, so the name is added there.
+    @ViewBuilder private func field(_ name: String, text: Binding<String>, prompt: String, number: Bool = false) -> some View {
+        #if os(iOS)
+        LabeledContent(name) {
+            TextField(name, text: text, prompt: Text(prompt))
+                .multilineTextAlignment(.trailing)
+                .keyboardType(number ? .numberPad : .default)
+        }
+        #else
+        TextField(name, text: text, prompt: Text(prompt))
+        #endif
     }
 
     /// Nearest city to the device, ranked by deal, then search.
