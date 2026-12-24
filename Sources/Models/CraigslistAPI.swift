@@ -59,7 +59,22 @@ struct CraigslistAPI {
         comps.queryItems = items
 
         let (data, _) = try await session.data(from: comps.url!)
-        return try Self.decodeSearch(data)
+        let found = try Self.decodeSearch(data)
+        return SearchResults(listings: Self.dropRepeats(found.listings), total: found.total, cityName: found.cityName)
+    }
+
+    /// Same rule as dropRepeats in worker/worker.js: same photo and price, or same words, price and
+    /// place, is the same ad posted again. The first one stays.
+    static func dropRepeats(_ listings: [Listing]) -> [Listing] {
+        var seen = Set<[String]>()
+        return listings.filter { l in
+            let price = l.price.map { String($0) } ?? ""
+            var keys = [[l.title, price, l.location ?? ""]]
+            if let photo = l.images.first { keys.append([price, photo]) }
+            let isRepeat = keys.contains { seen.contains($0) }
+            seen.formUnion(keys)
+            return !isRepeat
+        }
     }
 
     // MARK: - Deal ranking (AI)

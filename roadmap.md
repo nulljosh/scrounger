@@ -42,7 +42,7 @@ Skipped: chat, payments, seller profiles, shipping (Scrounger is a browser, not 
 | Gap | Who has it | Size | Status |
 |---|---|---|---|
 | House UI: capsule controls, rounded photo cards, light and dark | all | S | done 2026-10-28 (web) |
-| Hide repeat reposts in results | OfferUp, Marketplace | S | done 2026-10-28 (web) |
+| Hide repeat reposts in results | OfferUp, Marketplace | S | done 2026-10-28 (web), 2026-12-24 (iOS, macOS code, not yet run on a device) |
 | Category chips under search instead of a select | OfferUp, Marketplace, Vinted | S | done 2026-10-28 (web, iOS, macOS; KMP has no category UI yet) |
 | Share a listing (native share sheet) | all | S | done 2026-10-28 (web, iOS, macOS) |
 | Recently viewed row | Mercari, Petco, Marketplace | S | done 2026-10-28 (web, iOS, macOS) |

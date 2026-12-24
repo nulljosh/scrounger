@@ -136,6 +136,19 @@ final class CraigslistAPITests: XCTestCase {
         XCTAssertFalse(model.isLoading)
     }
 
+    /// The same cases as the dropRepeats test in worker/deal.test.mjs.
+    func testRepeatedAdsAreShownOnce() {
+        func ad(_ id: Int, _ title: String = "Kids bicycle", price: Int = 25, photo: String? = "a") -> Listing {
+            Listing(id: id, uuid: "u\(id)", title: title, slug: nil, price: price, priceString: "$\(price)",
+                    postedDate: .distantPast, location: "Surrey", lat: nil, lon: nil, images: photo.map { [$0] } ?? [])
+        }
+        let kept = CraigslistAPI.dropRepeats([
+            ad(1), ad(2, photo: "b"), ad(3, "Bicycle for kids"), ad(4, price: 30),
+            ad(5, "Red bike", photo: nil), ad(6, "Blue bike", photo: nil),
+        ])
+        XCTAssertEqual(kept.map(\.id), [1, 4, 5, 6])
+    }
+
     /// Worker URLs arrive finished, sapi ids arrive bare. Both must end with exactly one size.
     func testImageSizeSuffixIsNotDoubled() {
         XCTAssertEqual(Listing.base("https://images.craigslist.org/00v0v_abc_600x450.jpg"), "https://images.craigslist.org/00v0v_abc")
