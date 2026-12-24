@@ -86,7 +86,7 @@ Measured on the live web app (headless Chrome, 1280 and 390 wide, light and dark
 
 ## Ingested 2026-11-16
 - [ ] (Note "Curbfind", the old name) Why is Apple rejecting the iOS counterpart? Also the name sucks, fix it.
-- [ ] (Note "Scrounge") Icon needs to match the website. Why is the icon orange?
+- [x] (Note "Scrounge") Icon needs to match the website. It is blue now, like the site: a white price tag with a yellow one behind it. The apps pick it up in their next version.
 
 ## Ingested 2026-11-29
 - [ ] Needs thorough testing: posts loading, relevant/real/accurate/organized
