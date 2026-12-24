@@ -68,17 +68,20 @@ export function rankByDeal(items) {
 // Small models wave accessories through, so catch the obvious ones by word:
 // a listing for "pedals" or "rack" is not what someone searching "bike" wants
 // unless they typed that word themselves. ponytail: fixed list, grow it from real misses.
-const PARTS = /\b(pedals?|racks?|stems?|derailleurs?|chains?|cranks?|cassettes?|hoists?|handlebars?|kickstands?|carriers?|tires?|tubes?|fenders?|helmets?|saddles?|seats?|pumps?|tape|panniers?|trailers?|locks?|lights?|baskets?|bags?|grips?|cases?|covers?|chargers?|cables?|mounts?|straps?|parts?|stands?|wanted|iso|looking for|wtb)\b/gi;
+const PARTS = /\b(pedals?|racks?|stems?|derailleurs?|chains?|cranks?|cassettes?|hoists?|handlebars?|kickstands?|carriers?|tires?|tubes?|fenders?|helmets?|saddles?|seats?|pumps?|tape|panniers?|trailers?|locks?|lights?|baskets?|bags?|grips?|cases?|covers?|chargers?|cables?|mounts?|straps?|parts?|stands?|clocks?|lamps?|docks?|adapt[eo]rs?|protectors?|earbuds?|headphones?|amps?|amplifiers?|wanted|iso|looking for|wtb)\b/gi;
 // "new tires and lights", "with rack": a feature of the thing itself, not a part for sale (Vancouver cars and bikes, 2026-11-01).
-const FEATURE = /\b(new|with|w\/|incl|including|includes|plus|good|great)\b[^,.;:|]*$/i;   // anywhere earlier in the same clause
+const FEATURE = /\b(new|with|w\/|incl|including|includes|(?<!\d\s*)plus|good|great)\b[^,.;:|]*$|(\band\b|[&+])\s*(\w+\s+)?$/i;   // anywhere earlier in the same clause; "guitar and amp" only right before, and "iPhone 7 plus" is a name
 // Housing, jobs, gigs, community and resumes have no spare parts: there "cook wanted" or "lights included" is the real post.
 const NOT_GOODS = new Set(["hhh", "apa", "jjj", "ggg", "ccc", "rrr"]);
 export function dropParts(items, query = "", cat = "sss") {
   if (NOT_GOODS.has(cat)) return items;
   const q = String(query ?? "").toLowerCase();
   if (!q.trim()) return items;
+  // "Charging dock for iPhones" is made for the thing searched, so it isn't the thing. "$50 for desk" is.
+  const madeFor = new RegExp(`(?<!\\d\\s*)\\bfor\\s+(?:(?:your|a|an|the|any|apple)\\s+)?${q.trim().replace(/s$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "i");
   return items.filter((i) => {
     const t = String(i.title);
+    if (madeFor.test(t)) return false;
     return ![...t.matchAll(PARTS)].some((m) => !q.includes(m[1].toLowerCase().replace(/s$/, "")) && !FEATURE.test(t.slice(0, m.index)));
   });
 }
