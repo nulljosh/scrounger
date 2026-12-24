@@ -35,6 +35,12 @@ struct ListingDetailView: View {
         #endif
         .toolbar {
             ToolbarItem {
+                let saved = favorites.contains(listing)
+                Button { favorites.toggle(listing) } label: {
+                    Label(saved ? "Remove from saved" : "Save listing", systemImage: saved ? "star.fill" : "star")
+                }
+            }
+            ToolbarItem {
                 if let link = detail?.url ?? listing.url {
                     ShareLink(item: link, subject: Text(listing.title))
                 }
