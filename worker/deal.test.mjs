@@ -341,6 +341,25 @@ test("dropParts catches seats, pumps and trailers but keeps a bike that comes wi
   assert.deepEqual(dropParts(items, "car").map((i) => i.title).at(-1), "2009 Corolla with new brakes, good tires");
 });
 
+test("a Best deals search in Jobs keeps wanted posts, and For sale still drops them", async () => {
+  const raw = [
+    [1000, 0, 1, -1, "0:0~49~-123", "x", [13, "uuid-1"], "Line cook wanted"],
+    [1001, 0, 1, -1, "0:0~49~-123", "x", [13, "uuid-2"], "Prep cook, downtown"],
+  ];
+  const real = globalThis.fetch;
+  globalThis.fetch = async () => Response.json(craigslistFixture(raw));
+  try {
+    const titles = async (cat) => {
+      const res = await worker.fetch(new Request(`https://x/api/search?city=vancouver&sort=deal&q=cook&cat=${cat}`), makeEnv());
+      return (await res.json()).items.map((i) => i.title);
+    };
+    assert.deepEqual(await titles("jjj"), ["Line cook wanted", "Prep cook, downtown"]);
+    assert.deepEqual(await titles("sss"), ["Prep cook, downtown"]);
+  } finally {
+    globalThis.fetch = real;
+  }
+});
+
 test("dropRepeats keeps one of each ad: same photo, or same words, price and place", () => {
   const ad = { title: "Kids bicycle", price: 25, location: "Surrey", thumb: "a.jpg" };
   const kept = dropRepeats([

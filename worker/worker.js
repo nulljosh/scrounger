@@ -71,7 +71,10 @@ export function rankByDeal(items) {
 const PARTS = /\b(pedals?|racks?|stems?|derailleurs?|chains?|cranks?|cassettes?|hoists?|handlebars?|kickstands?|carriers?|tires?|tubes?|fenders?|helmets?|saddles?|seats?|pumps?|tape|panniers?|trailers?|locks?|lights?|baskets?|bags?|grips?|cases?|covers?|chargers?|cables?|mounts?|straps?|parts?|stands?|wanted|iso|looking for|wtb)\b/gi;
 // "new tires and lights", "with rack": a feature of the thing itself, not a part for sale (Vancouver cars and bikes, 2026-11-01).
 const FEATURE = /\b(new|with|w\/|incl|including|includes|plus|good|great)\b[^,.;:|]*$/i;   // anywhere earlier in the same clause
-export function dropParts(items, query = "") {
+// Housing, jobs, gigs, community and resumes have no spare parts: there "cook wanted" or "lights included" is the real post.
+const NOT_GOODS = new Set(["hhh", "apa", "jjj", "ggg", "ccc", "rrr"]);
+export function dropParts(items, query = "", cat = "sss") {
+  if (NOT_GOODS.has(cat)) return items;
   const q = String(query ?? "").toLowerCase();
   if (!q.trim()) return items;
   return items.filter((i) => {
@@ -266,7 +269,7 @@ async function search(url, env) {
   if (dealSort) {
     // Reasons come after the value vote, on the listings that survived it: written for the pre-vote top five,
     // they mostly landed on parts the vote then dropped. The fast 3b model keeps the extra wait near a second.
-    const valued = await rerankByValue(rankByDeal(dropParts(items, p.get("q"))), env, p.get("q"));
+    const valued = await rerankByValue(rankByDeal(dropParts(items, p.get("q"), p.get("cat") || "sss")), env, p.get("q"));
     items = await addDealReasons(valued, env);
   }
   return json({ ...decoded, items, city, offset });
