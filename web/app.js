@@ -10,6 +10,7 @@ const $ = (id) => document.getElementById(id);
 const grid = $("grid"), status = $("status");
 
 let results = [], shown = 0, showingFavs = false;
+let latest = 0; // number of the newest search, so a slow older one can't replace what is on screen
 
 // ponytail: favourites are ids -> the card object, so the Saved view needs no
 // network at all. A few hundred small objects is nothing for localStorage.
@@ -315,6 +316,7 @@ async function showDetail(item) {
 
   try {
     const d = await (await fetch(`${API}/api/post/${encodeURIComponent(item.uuid)}`)).json();
+    if (detailItem !== item) return; // another listing was opened meanwhile
     if (d.error) throw new Error(d.error);
     $("dtext").textContent = d.body || "No description.";
     if (d.url) $("dlink").href = d.url;
@@ -329,6 +331,7 @@ async function showDetail(item) {
       $("dattrs").append(li);
     }
   } catch (e) {
+    if (detailItem !== item) return;
     $("dtext").textContent = "Couldn't load this posting. Open the original instead.";
   }
 }
@@ -348,6 +351,7 @@ $("mapbtn").addEventListener("click", () => {
 
 $("favbtn").addEventListener("click", () => {
   showingFavs = !showingFavs;
+  latest++;
   $("favbtn").setAttribute("aria-pressed", String(showingFavs));
   drawRecent();
   if (showingFavs) {
@@ -364,6 +368,7 @@ $("favbtn").addEventListener("click", () => {
 addEventListener("DOMContentLoaded", () => $("f").requestSubmit());
 $("f").addEventListener("submit", async (e) => {
   e.preventDefault();
+  const mine = ++latest;
   showingFavs = false;
   $("favbtn").setAttribute("aria-pressed", "false");
   drawRecent();
@@ -380,6 +385,7 @@ $("f").addEventListener("submit", async (e) => {
   $("more").hidden = true;
   try {
     const d = await (await fetch(`${API}/api/search?${p}`)).json();
+    if (mine !== latest) return;
     if (d.error) { grid.replaceChildren(); status.textContent = d.error; return; }
     // Craigslist reposts the same ad many times; show each title, price and place once.
     const seen = new Set();
@@ -395,6 +401,7 @@ $("f").addEventListener("submit", async (e) => {
     if (s) { s.newest = current.newest; s.fresh = 0; }
     searches.store();
   } catch {
+    if (mine !== latest) return;
     grid.replaceChildren();
     status.textContent = "Couldn't reach the server.";
   }

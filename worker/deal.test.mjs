@@ -306,6 +306,19 @@ test("rerankByValue demotes a cheap scam below a solid deal", async () => {
   assert.ok(!out.some((i) => i.id === "scam"), "agreed-junk listings are dropped, not just demoted");
 });
 
+test("rerankByValue puts the better value first among listings above the median price too", async () => {
+  const items = rankByDeal([
+    { id: "mid", price: 100, priceString: "$100", title: "bike" },
+    { id: "low", price: 50, priceString: "$50", title: "bike" },
+    { id: "weak", price: 150, priceString: "$150", title: "bike, unclear" },
+    { id: "solid", price: 150, priceString: "$150", title: "bike, sound" },
+    { id: "low2", price: 60, priceString: "$60", title: "bike" },
+  ]);
+  const ai = { run: async () => ({ response: '{"mid":6,"low":6,"low2":6,"weak":3,"solid":9}' }) };
+  const out = await rerankByValue(items, { AI: ai }, "bike");
+  assert.deepEqual(out.map((i) => i.id), ["low", "low2", "mid", "solid", "weak"]);
+});
+
 test("rerankByValue returns the price ranking when the model fails or lies", async () => {
   const items = rankByDeal([{ id: 1, price: 10, priceString: "$10", title: "x" }, { id: 2, price: 50, priceString: "$50", title: "y" }, { id: 3, price: 90, priceString: "$90", title: "z" }]);
   const boom = { run: async () => { throw new Error("down"); } };
