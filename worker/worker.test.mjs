@@ -40,6 +40,15 @@ test("upstream non-OK response surfaces as 502, never a raw 500", async () => {
   });
 });
 
+test("a failed search is never cached, so trying again really tries again", async () => {
+  await withFetch(async () => new Response("", { status: 503 }), async () => {
+    const res = await worker.fetch(new Request("https://x/api/search?city=vancouver"), makeEnv());
+    assert.equal(res.headers.get("cache-control"), "no-store");
+  });
+  const limited = await worker.fetch(new Request("https://x/api/search"), makeEnv({ rateLimited: true }));
+  assert.equal(limited.headers.get("cache-control"), "no-store");
+});
+
 test("upstream error payload forwards Craigslist's own message", async () => {
   const env = makeEnv();
   await withFetch(async () => Response.json({ errors: [{ message: "bad details_length" }] }), async () => {

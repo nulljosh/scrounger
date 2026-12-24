@@ -43,7 +43,8 @@ const json = (body, status = 200) =>
     headers: {
       "content-type": "application/json",
       "access-control-allow-origin": "*",
-      "cache-control": "public, max-age=300",
+      // A kept error would answer "Try again" with the same failure for five minutes.
+      "cache-control": status === 200 ? "public, max-age=300" : "no-store",
     },
   });
 
@@ -179,7 +180,9 @@ export async function rerankByValue(items, env, query = "") {
       return { ...i, valueScore: mean(id), ...(why ? { dealReason: why } : {}) };
     })
     .filter((i) => i.valueScore > JUNK_VALUE);
-  scored.sort((a, b) => b.dealScore * (b.valueScore / 10) - a.dealScore * (a.valueScore / 10));
+  // Above the median the score is negative, so a poor value has to push it further down, not shrink it toward zero.
+  const worth = (i) => i.dealScore * (i.dealScore < 0 ? 2 - i.valueScore / 10 : i.valueScore / 10);
+  scored.sort((a, b) => worth(b) - worth(a));
   const poolIds = new Set(pool.map((i) => i.id));
   return [...scored, ...items.filter((i) => !poolIds.has(i.id))];
 }
