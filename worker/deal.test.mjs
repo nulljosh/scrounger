@@ -376,3 +376,13 @@ test("addDealReasons leaves out reasons that are not reasons, and tells the mode
   assert.deepEqual(out.map((i) => i.dealReason), [undefined, undefined, "well below average"]);
   assert.match(prompt, /\$40, 74% under the middle price/);
 });
+
+// Titles from real searches on 2026-12-23, and a few that must stay.
+test("dropParts leaves out what is made for the thing searched, and keeps the thing with extras", () => {
+  const left = (query, ...titles) => dropParts(titles.map((title) => ({ title })), query).map((i) => i.title);
+  assert.deepEqual(left("iphone", "Belkin Charge Sync Dock for iPhones", "Tech Armour Iphone 7 plus Glass Screen protector pack of 2", "iPhone 16 Pro Black and White Cats Phone Case", "iPhone 13 128GB"), ["iPhone 13 128GB"]);
+  assert.deepEqual(left("desk", "MODERN BULOVA ANALOG SMALL DESK CLOCK", "Vintage Ikea Mil Desk Lamp", "IKEA Desk VIKA AMON", "$50 for desk, pick up only"), ["IKEA Desk VIKA AMON", "$50 for desk, pick up only"]);
+  assert.deepEqual(left("guitar", "Crate G10XL Practice Guitar Amplifier", "Squier guitar and amp", "Burswood Acoustic Guitar"), ["Squier guitar and amp", "Burswood Acoustic Guitar"]);
+  assert.deepEqual(left("desk lamp", "Vintage Ikea Mil Desk Lamp"), ["Vintage Ikea Mil Desk Lamp"]);
+  assert.deepEqual(left("c++ (book", "C++ (book)"), ["C++ (book)"], "a search with symbols in it still works");
+});
