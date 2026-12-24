@@ -3,8 +3,8 @@
     {
       "value": {
         "linear-gradient": [
-          "extended-srgb:1.000,0.541,0.239,1.0",
-          "extended-srgb:0.878,0.337,0.039,1.0"
+          "extended-srgb:0.302,0.553,1.000,1.0",
+          "extended-srgb:0.000,0.267,0.800,1.0"
         ]
       }
     },
@@ -12,8 +12,8 @@
       "appearance": "dark",
       "value": {
         "linear-gradient": [
-          "extended-srgb:0.246,0.094,0.011,1.0",
-          "extended-srgb:0.105,0.040,0.005,1.0"
+          "extended-srgb:0.055,0.120,0.290,1.0",
+          "extended-srgb:0.020,0.045,0.120,1.0"
         ]
       }
     }

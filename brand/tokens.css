@@ -1,7 +1,7 @@
 /* Scrounger brand tokens. The accent is the only colour this app owns; spacing, radii and type come from the shared system. */
 :root {
-  --accent: #e0560a;
-  --accent-light: #ff8a3d;
-  --accent-deep: #e0560a;
-  --accent-ring: color-mix(in srgb, #e0560a 30%, transparent);
+  --accent: #0044cc;
+  --accent-light: #4d8dff;
+  --accent-deep: #0044cc;
+  --accent-ring: color-mix(in srgb, #0044cc 30%, transparent);
 }

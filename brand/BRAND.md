@@ -1,9 +1,9 @@
 # Scrounger brand kit and design system
 
-a price tag
+two price tags
 
 ## The mark
-One bold flat white glyph on an accent gradient tile. No text, no outline, no emblem.
+A white price tag with a yellow one tucked behind it, on a blue tile that matches the website. No text, no emblem.
 
 - `../Scrounger.icon` is the source of truth (Icon Composer). Light and dark fills are set in it.
 - `../icon.svg` is the flat copy for READMEs (shown at 80 px). `icon-1024.png` is the App Store icon, no alpha.
@@ -13,8 +13,9 @@ One bold flat white glyph on an accent gradient tile. No text, no outline, no em
 ## Colour
 | Role | Value |
 |---|---|
-| Accent | `#e0560a` |
-| Gradient top | `#ff8a3d` |
+| Accent | `#0044cc` light, `#6f9dff` dark |
+| Gradient top | `#4d8dff` |
+| Second tag | `#ffc21a`, in the icon only |
 | Text | `#1d1d1f` light, `#f5f5f7` dark |
 | Background | `#ffffff` light, `#000000` dark |
 | Surface | `#f5f5f7` light, `#1c1c1e` dark |
