@@ -75,6 +75,7 @@ Measured on the live web app (headless Chrome, 1280 and 390 wide, light and dark
 - Mac: picking a second listing kept the first one's photos and text. Report or Block could close the window. Both fixed in code.
 - iPhone: going back from a listing searched again, and leaving mid-search could show an error. A search from Siri or Shortcuts could cancel itself. Filter boxes had no names. All fixed in code.
 - Both: a failed search now offers "Try again", and a listing with no price says "No price".
+- Both (2026-12-24): an open listing can be saved or removed with a star, and a running search no longer covers the Saved list. iPhone: the filters sheet has a Close button. In code, not yet run on a device.
 - [ ] Still to do: build both apps and walk through search, filters, detail, report, block, saved and map on a real iPhone and Mac.
 
 ## Stashed 2026-11-07

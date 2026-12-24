@@ -159,15 +159,18 @@ struct ResultsList: View {
     }
 
     @ViewBuilder private var statusOverlay: some View {
-        if model.isLoading {
+        if savedOnly != nil {
+            // Saved listings are already on the device, so a search running elsewhere never covers them.
+            if listings.isEmpty {
+                ContentUnavailableView("Nothing saved yet", systemImage: "star",
+                                       description: Text("Tap the star on a listing to keep it here."))
+            }
+        } else if model.isLoading {
             // First search: grey rows the shape of real ones, so the list never sits blank.
             // A refine keeps the old rows under a spinner.
             if listings.isEmpty { PlaceholderRows() } else { ProgressView() }
         } else if listings.isEmpty {
-            if savedOnly != nil {
-                ContentUnavailableView("Nothing saved yet", systemImage: "star",
-                                       description: Text("Tap the star on a listing to keep it here."))
-            } else if model.failed {
+            if model.failed {
                 ContentUnavailableView {
                     Label(model.message ?? "Couldn't load listings.", systemImage: "exclamationmark.triangle")
                 } actions: {

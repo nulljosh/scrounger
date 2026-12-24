@@ -86,6 +86,9 @@ struct RootView: View {
                 Task { await model.run() }
             }
             .navigationTitle("Filters")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Close") { showingFilters = false } }
+            }
         }
     }
 }
