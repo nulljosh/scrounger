@@ -149,9 +149,42 @@ final class CraigslistAPITests: XCTestCase {
         XCTAssertEqual(kept.map(\.id), [1, 4, 5, 6])
     }
 
+    /// Best deals goes through the worker, whose error replies carry no listings.
+    func testBestDealsErrorsAreReadable() async {
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [StubReply.self]
+        var api = CraigslistAPI()
+        api.session = URLSession(configuration: config)
+        for (status, expected) in [(404, "No classifieds site called \"vancouver\"."),
+                                   (429, "Couldn't load listings. Try again in a moment.")] {
+            StubReply.status = status
+            do {
+                _ = try await api.searchDeals(SearchFilters())
+                XCTFail("expected a failure for \(status)")
+            } catch {
+                XCTAssertEqual(error.localizedDescription, expected)
+            }
+        }
+    }
+
     /// Worker URLs arrive finished, sapi ids arrive bare. Both must end with exactly one size.
     func testImageSizeSuffixIsNotDoubled() {
         XCTAssertEqual(Listing.base("https://images.craigslist.org/00v0v_abc_600x450.jpg"), "https://images.craigslist.org/00v0v_abc")
         XCTAssertEqual(Listing.base("https://images.craigslist.org/00v0v_abc"), "https://images.craigslist.org/00v0v_abc")
     }
+}
+
+/// Answers every request with `status` and an error body, without touching the network.
+private final class StubReply: URLProtocol {
+    nonisolated(unsafe) static var status = 200 // one test writes it, before each request
+
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        let response = HTTPURLResponse(url: request.url!, statusCode: Self.status, httpVersion: nil, headerFields: nil)!
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: Data(#"{"error":"slow down"}"#.utf8))
+        client?.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
 }

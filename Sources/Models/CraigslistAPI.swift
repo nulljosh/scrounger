@@ -122,7 +122,11 @@ struct CraigslistAPI {
         var comps = URLComponents(string: "\(Self.workerAPI)/api/search")!
         comps.queryItems = q
 
-        let (data, _) = try await session.data(from: comps.url!)
+        let (data, response) = try await session.data(from: comps.url!)
+        // An error reply has no listings in it, and decoding it would only say the data is missing.
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 200
+        if status == 404 { throw Failure.unknownCity(f.city) }
+        if status != 200 { throw Failure.upstream("Couldn't load listings. Try again in a moment.") }
         let decoded = try JSONDecoder().decode(WorkerSearchResponse.self, from: data)
         let listings = decoded.items.compactMap { i -> Listing? in
             guard let uuid = i.uuid else { return nil }
