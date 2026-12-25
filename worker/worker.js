@@ -74,6 +74,8 @@ const PARTS = /\b(pedals?|racks?|stems?|derailleurs?|chains?|cranks?|cassettes?|
 const FEATURE = /\b(new|with|w\/|incl|including|includes|(?<!\d\s*)plus|good|great)\b[^,.;:|]*$|(\band\b|[&+])\s*(\w+\s+)?$/i;   // anywhere earlier in the same clause; "guitar and amp" only right before, and "iPhone 7 plus" is a name
 // Housing, jobs, gigs, community and resumes have no spare parts: there "cook wanted" or "lights included" is the real post.
 const NOT_GOODS = new Set(["hhh", "apa", "jjj", "ggg", "ccc", "rrr"]);
+// A car's title lists what is on it ("leather seats", "tow package, bike rack"), so there only these words count.
+const NOT_A_CAR = /^(parts?|wanted|iso|looking for|wtb)$/i;
 export function dropParts(items, query = "", cat = "sss") {
   if (NOT_GOODS.has(cat)) return items;
   const q = String(query ?? "").toLowerCase();
@@ -83,7 +85,7 @@ export function dropParts(items, query = "", cat = "sss") {
   return items.filter((i) => {
     const t = String(i.title);
     if (madeFor.test(t)) return false;
-    return ![...t.matchAll(PARTS)].some((m) => !q.includes(m[1].toLowerCase().replace(/s$/, "")) && !FEATURE.test(t.slice(0, m.index)));
+    return ![...t.matchAll(PARTS)].some((m) => (cat !== "cta" || NOT_A_CAR.test(m[1])) && !q.includes(m[1].toLowerCase().replace(/s$/, "")) && !FEATURE.test(t.slice(0, m.index)));
   });
 }
 

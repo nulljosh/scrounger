@@ -354,6 +354,11 @@ test("dropParts catches seats, pumps and trailers but keeps a bike that comes wi
   assert.deepEqual(dropParts(items, "car").map((i) => i.title).at(-1), "2009 Corolla with new brakes, good tires");
 });
 
+test("dropParts keeps a car that lists its features, and still drops parts and wanted ads", () => {
+  const items = ["2012 Honda Civic, leather seats", "Civic hatchback, bike rack", "Civic for parts", "Wanted: Civic", "Floor mats for Civic"].map((title) => ({ title }));
+  assert.deepEqual(dropParts(items, "civic", "cta").map((i) => i.title), ["2012 Honda Civic, leather seats", "Civic hatchback, bike rack"]);
+});
+
 test("a Best deals search in Jobs keeps wanted posts, and For sale still drops them", async () => {
   const raw = [
     [1000, 0, 1, -1, "0:0~49~-123", "x", [13, "uuid-1"], "Line cook wanted"],
