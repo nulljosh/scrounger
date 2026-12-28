@@ -8,7 +8,7 @@ settings:
     # if you put it on a target.
     DEVELOPMENT_TEAM: QMM486NPYC
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "1.1.0"
+    MARKETING_VERSION: "1.2.0"
     CURRENT_PROJECT_VERSION: "202612221500"
 targets:
   Scrounger:

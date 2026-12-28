@@ -209,7 +209,7 @@ struct CraigslistAPI {
         }
 
         let rawPrice = item[3] as? Int
-        return Listing(id: minID + idOffset,
+        return Listing(id: minID &+ idOffset, // wraps instead of crashing on a nonsense id
                        uuid: uuid,
                        title: title,
                        slug: slug,

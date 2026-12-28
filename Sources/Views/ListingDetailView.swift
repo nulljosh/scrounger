@@ -73,13 +73,15 @@ struct ListingDetailView: View {
     private var gallery: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                ForEach(detail?.images ?? listing.imageURLs, id: \.self) { url in
+                ForEach(Array((detail?.images ?? listing.imageURLs).enumerated()), id: \.offset) { n, url in
                     AsyncImage(url: url) { image in
                         image.resizable().aspectRatio(contentMode: .fit)
                     } placeholder: {
                         Rectangle().fill(.quaternary).frame(width: 220)
                     }
                     .frame(height: 220)
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .accessibilityLabel("Photo \(n + 1)")
                 }
             }
         }
@@ -97,7 +99,7 @@ struct ListingDetailView: View {
 
     private func attributes(_ detail: PostingDetail) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            ForEach(detail.attributes, id: \.label) { attr in
+            ForEach(Array(detail.attributes.enumerated()), id: \.offset) { _, attr in
                 Text("\(attr.label): \(attr.value)")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -113,7 +115,7 @@ struct ListingDetailView: View {
         } else if let detail {
             Text(detail.body).textSelection(.enabled)
         } else {
-            ProgressView()
+            ProgressView("Loading the posting")
         }
     }
 

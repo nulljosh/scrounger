@@ -67,7 +67,7 @@ struct ResultsList: View {
                 ForEach(favorites.searches) { s in
                     let title = s.fresh > 0 ? "\(s.filters.label) · \(s.fresh > 99 ? "99+" : "\(s.fresh)") new" : s.filters.label
                     if s.filters == model.filters {
-                        Button(title) {}.buttonStyle(.borderedProminent)
+                        Button(title) {}.buttonStyle(.borderedProminent).accessibilityAddTraits(.isSelected)
                     } else {
                         Button(title) {
                             model.filters = s.filters
@@ -98,6 +98,8 @@ struct ResultsList: View {
                     Button { selection = pin.listing } label: {
                         Circle().fill(.tint).frame(width: 18, height: 18)
                             .overlay(Circle().stroke(.white, lineWidth: 3))
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(pin.listing.title)
@@ -111,7 +113,7 @@ struct ResultsList: View {
             HStack(spacing: 8) {
                 ForEach(Category.all) { cat in
                     if model.filters.category == cat.id {
-                        Button(cat.name) {}.buttonStyle(.borderedProminent)
+                        Button(cat.name) {}.buttonStyle(.borderedProminent).accessibilityAddTraits(.isSelected)
                     } else {
                         Button(cat.name) {
                             model.filters.category = cat.id
@@ -149,6 +151,7 @@ struct ResultsList: View {
                         }
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel("\(listing.title), \(listing.priceString ?? "no price")")
                 }
             }
         }
@@ -168,7 +171,13 @@ struct ResultsList: View {
         } else if model.isLoading {
             // First search: grey rows the shape of real ones, so the list never sits blank.
             // A refine keeps the old rows under a spinner.
-            if listings.isEmpty { PlaceholderRows() } else { ProgressView() }
+            if listings.isEmpty { PlaceholderRows() } else {
+                Label { Text(model.filters.sort == "deal" ? "Finding the best deals" : "Searching") } icon: { ProgressView().controlSize(.small) }
+                    .font(.subheadline.weight(.semibold)).padding(.horizontal, 16).padding(.vertical, 12)
+                    .background(.regularMaterial, in: Capsule())
+                    .padding(.bottom, 16).frame(maxHeight: .infinity, alignment: .bottom)
+                    .allowsHitTesting(false)
+            }
         } else if listings.isEmpty {
             if model.failed {
                 ContentUnavailableView {

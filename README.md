@@ -1,16 +1,12 @@
 <img src="icon.svg" width="80">
 
-Formerly Curbfind and Scrounge.
+Formerly Curbside, Curbfind and Scrounge.
 
-![version](https://img.shields.io/badge/version-v1.1.0-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+![version](https://img.shields.io/badge/version-v1.2.0-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
 **Live:** https://scrounger.jaybulb.com
 
-Formerly Curbfind (and before that Curbside).
-
 **Terminal:** `swift build && ./.build/debug/curbside-tui "bike" vancouver` — see [tui/](tui/)
-
-<img src="docs/icon.svg" width="80" alt="">
 
 ![Scrounger web app showing Vancouver for-sale listings](docs/screenshot.jpg)
 
@@ -43,7 +39,7 @@ Pick a city. Search. Read the post. Save the ones you like. That's the whole app
 ## Run
 
 ```sh
-cd worker && node --test decode.test.mjs && npx wrangler dev
+cd worker && node --test *.test.mjs && npx wrangler dev
 xcodegen generate && open Scrounger.xcodeproj
 ```
 

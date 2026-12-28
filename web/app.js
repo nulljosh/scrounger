@@ -9,13 +9,21 @@ const CATEGORIES = [
 const $ = (id) => document.getElementById(id);
 const grid = $("grid"), status = $("status");
 
+// A damaged save must not stop the page from loading.
+function kept(key, empty) {
+  try {
+    const v = JSON.parse(localStorage.getItem(key));
+    return v && Array.isArray(v) === Array.isArray(empty) && typeof v === "object" ? v : empty;
+  } catch { return empty; }
+}
+
 let results = [], shown = 0, showingFavs = false;
 let latest = 0; // number of the newest search, so a slow older one can't replace what is on screen
 
 // ponytail: favourites are ids -> the card object, so the Saved view needs no
 // network at all. A few hundred small objects is nothing for localStorage.
 const favs = {
-  all: JSON.parse(localStorage.getItem("curbside:favs") || "{}"),
+  all: kept("curbside:favs", {}),
   has(id) { return id in this.all; },
   toggle(item) {
     if (this.has(item.id)) delete this.all[item.id]; else this.all[item.id] = item;
@@ -51,7 +59,7 @@ const favs = {
 
 // Last 12 opened listings, newest first, stored whole like favs.
 const recent = {
-  all: JSON.parse(localStorage.getItem("scrounger:recent") || "[]"),
+  all: kept("scrounger:recent", []),
   add(item) {
     this.all = [item, ...this.all.filter((r) => r.id !== item.id)].slice(0, 12);
     localStorage.setItem("scrounger:recent", JSON.stringify(this.all));
@@ -80,7 +88,7 @@ markCat();
 // load can say how many are new. ponytail: capped at 5, so a page load costs at most 5 calls.
 const FIELDS = ["q", "city", "cat", "min_price", "max_price", "postal", "search_distance", "sort"];
 const searches = {
-  all: JSON.parse(localStorage.getItem("scrounger:searches") || "[]"),
+  all: kept("scrounger:searches", []),
   store() { localStorage.setItem("scrounger:searches", JSON.stringify(this.all)); drawSearches(); },
 };
 let current = null; // the search on screen: { params, newest }

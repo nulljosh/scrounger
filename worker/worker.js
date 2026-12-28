@@ -48,8 +48,8 @@ const json = (body, status = 200) =>
     },
   });
 
-// ponytail: no market-price API exists, so "deal" is relative to the other
-// results in this same search -- cheaper than the batch median, ranked first.
+// ponytail: no market-price API, so "deal" is relative to this search's other
+// results -- cheaper than the batch median, ranked first.
 // Items are attacker-controlled JSON from decodeSearch; price is either a
 // finite number or null (decodeSearch maps craigslist's -1 sentinel to null),
 // never NaN/Infinity, so no further validation is needed here.
@@ -271,7 +271,8 @@ async function search(url, env) {
 
   const res = await fetch(`${SAPI}/search/full?${q}`, { headers: { "User-Agent": UA } });
   if (!res.ok) return json({ error: "upstream refused the search" }, 502);
-  const payload = await res.json();
+  const payload = await res.json().catch(() => null);
+  if (!payload?.data) return json({ error: payload?.errors?.[0]?.message || "upstream refused the search" }, 502);
   if (payload.errors?.length) return json({ error: payload.errors[0].message }, 502);
   const decoded = decodeSearch(payload);
   let items = dropRepeats(decoded.items);
@@ -297,7 +298,7 @@ export function nearestArea(areas, lat, lon) {
 }
 
 async function nearest(url) {
-  const lat = Number(url.searchParams.get("lat")), lon = Number(url.searchParams.get("lon"));
+  const lat = parseFloat(url.searchParams.get("lat")), lon = parseFloat(url.searchParams.get("lon")); // missing is NaN, not 0
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180)
     return json({ error: "bad lat/lon" }, 400);
   const city = nearestArea(await areaList(), lat, lon);
@@ -332,6 +333,7 @@ async function report(req, env) {
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
   let b;
   try { b = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+  if (!b || typeof b !== "object") return json({ error: "bad json" }, 400);
   const kind = b.kind === "block" ? "Block" : "Report";
   const uuid = String(b.uuid || "");
   if (!/^[\w-]{1,64}$/.test(uuid)) return json({ error: "bad posting" }, 400);

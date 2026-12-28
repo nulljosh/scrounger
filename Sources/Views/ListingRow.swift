@@ -22,6 +22,7 @@ struct ListingRow: View {
         }
         .frame(width: 84, height: 84)
         .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .accessibilityHidden(true)
     }
 
     private var details: some View {
@@ -49,6 +50,9 @@ struct ListingRow: View {
             favorites.toggle(listing)
         } label: {
             Image(systemName: favorites.contains(listing) ? "star.fill" : "star")
+                .font(.title3)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .foregroundStyle(favorites.contains(listing) ? Color.accentColor : .secondary)

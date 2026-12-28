@@ -187,14 +187,27 @@ final class SearchModel: ObservableObject {
         message = nil
         failed = false
         defer { if mine == latest { isLoading = false } }
+        // Ranking deals takes the AI up to ten seconds, so the plain results fill the screen until it answers.
+        let ranking = filters.sort == "deal"
+        if ranking {
+            var plain = filters
+            plain.sort = "rel"
+            Task { [api] in
+                guard let quick = try? await api.search(plain), mine == latest, isLoading else { return }
+                listings = quick.listings
+                total = quick.total
+            }
+            listings = []
+        }
         do {
-            let results = filters.sort == "deal" ? try await api.searchDeals(filters) : try await api.search(filters)
+            let results = ranking ? try await api.searchDeals(filters) : try await api.search(filters)
             guard mine == latest else { return }
             listings = results.listings
             total = results.total
             message = results.listings.isEmpty ? "No results. Try fewer or broader words, or another city." : nil
         } catch {
             guard mine == latest, !Task.isCancelled else { return }
+            if ranking, !listings.isEmpty { return } // no ranking today, but the plain results are still good
             listings = []
             total = 0
             failed = true
