@@ -392,10 +392,26 @@ $("f").addEventListener("submit", async (e) => {
   status.textContent = "Searching…";
   grid.replaceChildren(...placeholders());
   $("more").hidden = true;
+  // Ranking deals takes up to ten seconds, so plain results fill the screen until it answers.
+  let quick = false, ranked = false;
+  if (p.get("sort") === "deal") {
+    const plain = new URLSearchParams(p);
+    plain.set("sort", "rel");
+    fetch(`${API}/api/search?${plain}`).then((r) => r.json()).then((d) => {
+      if (mine !== latest || ranked || !d.items?.length) return;
+      quick = true;
+      status.textContent = "Finding the best deals…";
+      render(d.items, true);
+    }).catch(() => {});
+  }
   try {
     const d = await (await fetch(`${API}/api/search?${p}`)).json();
     if (mine !== latest) return;
-    if (d.error) { grid.replaceChildren(); status.textContent = d.error; return; }
+    ranked = true;
+    if (d.error) {
+      if (quick) { status.textContent = "Couldn't rank deals, so these are plain results."; return; }
+      grid.replaceChildren(); status.textContent = d.error; return;
+    }
     // Craigslist reposts the same ad many times; show each title, price and place once.
     const seen = new Set();
     const items = d.items.filter((it) => { const k = `${it.title}|${it.price}|${it.location}`; return !seen.has(k) && seen.add(k); });
@@ -411,6 +427,8 @@ $("f").addEventListener("submit", async (e) => {
     searches.store();
   } catch {
     if (mine !== latest) return;
+    ranked = true;
+    if (quick) { status.textContent = "Couldn't rank deals, so these are plain results."; return; }
     grid.replaceChildren();
     status.textContent = "Couldn't reach the server.";
   }
