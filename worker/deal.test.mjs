@@ -354,7 +354,12 @@ test("dropParts catches seats, pumps and trailers but keeps a bike that comes wi
   assert.deepEqual(dropParts(items, "car").map((i) => i.title).at(-1), "2009 Corolla with new brakes, good tires");
 });
 
-test("dropParts keeps a car that lists its features, and still drops parts and wanted ads", () => {
+test("dropParts keeps a couch that says how many it seats, and still drops a seat for sale", () => {
+  const items = ["Sectional couch, seats 6", "Couch seats up to 4", "3 seat couch", "3-seat couch", "Couch seat cushion", "Couch seats, pair"].map((title) => ({ title }));
+  assert.deepEqual(dropParts(items, "couch").map((i) => i.title), ["Sectional couch, seats 6", "Couch seats up to 4", "3 seat couch", "3-seat couch"]);
+});
+
+test("dropParts keeps a car that lists its features,and still drops parts and wanted ads", () => {
   const items = ["2012 Honda Civic, leather seats", "Civic hatchback, bike rack", "Civic for parts", "Wanted: Civic", "Floor mats for Civic"].map((title) => ({ title }));
   assert.deepEqual(dropParts(items, "civic", "cta").map((i) => i.title), ["2012 Honda Civic, leather seats", "Civic hatchback, bike rack"]);
 });

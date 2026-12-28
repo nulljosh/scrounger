@@ -147,11 +147,12 @@ fetch(`${API}/api/cities`).then((r) => r.json()).then((cities) => {
   for (const c of cities) dl.append(new Option(c.name, c.slug));
 }).catch(() => {}); // the city box still accepts a typed slug without the list
 
+// Whole units only, like agoText in KMP: rounding up called a 36-hour-old post "2d ago".
 const ago = (secs) => {
   const m = Math.max(0, (Date.now() / 1000 - secs) / 60);
-  if (m < 60) return `${Math.round(m)}m ago`;
-  if (m < 1440) return `${Math.round(m / 60)}h ago`;
-  return `${Math.round(m / 1440)}d ago`;
+  if (m < 60) return `${Math.floor(m)}m ago`;
+  if (m < 1440) return `${Math.floor(m / 60)}h ago`;
+  return `${Math.floor(m / 1440)}d ago`;
 };
 
 function card(item) {
