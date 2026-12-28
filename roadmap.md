@@ -79,7 +79,6 @@ Measured on the live web app (headless Chrome, 1280 and 390 wide, light and dark
 - [ ] Still to do: build both apps and walk through search, filters, detail, report, block, saved and map on a real iPhone and Mac.
 
 ## Stashed 2026-11-07
-- [ ] Next App Store version: the Mac 1.0.0 support and marketing URLs still point at curbfind.heyitsmejosh.com (heyitsmejosh.com lapsed, the link is dead; App Review can reject on it). Set both to https://scrounger.jaybulb.com in the new version's localizations. Live versions cannot be edited.
 
 ## Ingested 2026-11-08
 
