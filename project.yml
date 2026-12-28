@@ -9,7 +9,7 @@ settings:
     DEVELOPMENT_TEAM: QMM486NPYC
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "1.2.0"
-    CURRENT_PROJECT_VERSION: "202612221500"
+    CURRENT_PROJECT_VERSION: "202612281410"
 targets:
   Scrounger:
     type: application
@@ -30,6 +30,7 @@ targets:
         # Missing LSApplicationCategoryType is the real cause of ITMS-90242.
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
         INFOPLIST_KEY_NSHumanReadableCopyright: ""
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_NSLocationUsageDescription: "Scrounger uses your location once to find the nearest city. It never leaves your device."
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_ENTITLEMENTS: Resources/Scrounger.entitlements
