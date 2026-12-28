@@ -18,6 +18,7 @@
 <meta property="og:image" content="https://scrounger.jaybulb.com/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="land.css?v=2">
+<link rel="stylesheet" href="jf.css">
 <style>
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0}
@@ -45,15 +46,21 @@ body{margin:0}
 .lp .signup input[type=email]:focus{outline:4px solid color-mix(in srgb,var(--acc) 35%,transparent)}
 .lp .signup .hp{position:absolute;left:-9999px;width:1px;height:1px}
 .lp .signup .msg{display:none;flex-basis:100%;text-align:center}.lp .signup .msg:target{display:block}
+.lp{--line:rgba(0,0,0,.1)}
+@media (prefers-color-scheme:dark){.lp{--line:#2c2c2e}}
+@media (min-width:901px){.lp .hero-card{align-items:flex-start;text-align:left;min-height:min(100svh,900px);padding-inline:4%}.lp .hero-card h1,.lp .hero-card .lead{max-width:44%;margin-inline:0;text-align:left}.lp .hero-card .cta{justify-content:flex-start}.sky{left:46%}
+.lp .hero-card{background:linear-gradient(#dfe8f8,#f1f5fb 55%,#e2e9f5)}}
+@media (min-width:901px) and (prefers-color-scheme:dark){.lp .hero-card{background:linear-gradient(#131a28,#0a0d14 60%,#0d1220)}}
 </style>
 </head>
 <body class="lp" id="top">
-<header class="pill-nav">
-  <a class="brand" href="#top"><img src="icon.svg" alt="" width="24" height="24">Scrounger</a>
-  <a class="mid" href="#how">What it does</a>
-  <a class="mid" href="https://apps.apple.com/app/id6809031662">Mac app</a>
-  <a class="go" href="/app/">Start looking</a>
-</header>
+<nav class="jn" aria-label="Scrounger">
+  <a class="jn-brand" href="#top"><img src="icon.svg" alt="" width="18" height="18">Scrounger</a>
+  <a class="jn-mid" href="#how">What it does</a>
+  <a class="jn-mid" href="#specs">Specs</a>
+  <a class="jn-mid" href="https://apps.apple.com/app/id6809031662">Mac app</a>
+  <span class="jn-end"><a class="jn-cta" href="/app/">Start looking</a><time></time></span>
+</nav>
 
 <main>
 <section class="hero-card">
@@ -83,6 +90,8 @@ body{margin:0}
   <p class="fine">Scrounger reads public listings. It is not affiliated with, endorsed by or connected to craigslist. Replying to a post opens the original site.</p>
 </section>
 
+<section class="jf-specs" id="specs"><h2>Tech specs</h2><dl><div><dt>Runs on</dt><dd>The web and the Mac</dd></div><div><dt>Searches</dt><dd>707 cities, 360 listings a page</dd></div><div><dt>Sorts</dt><dd>Newest, price, or best deal against the middle price of your search</dd></div><div><dt>Saves</dt><dd>Listings and five searches, on your device</dd></div><div><dt>Account</dt><dd>None</dd></div><div><dt>Price</dt><dd>Free, no ads</dd></div><div><dt>Source</dt><dd><a href="https://github.com/nulljosh/scrounger">Open on GitHub</a>, MIT</dd></div></dl></section>
+
 <!-- Posts to authmail.jaybulb.com/signup. No JS: the Worker sends the browser back to #signed-up. -->
 <form class="signup" id="signup" action="https://authmail.jaybulb.com/signup" method="post">
   <label for="email">New apps and updates, now and then.</label>
@@ -94,17 +103,13 @@ body{margin:0}
 </form>
 </main>
 
-<footer class="close">
-  <div><h2>Someone&rsquo;s selling it.</h2><p>Type what you&rsquo;re after and have a look.</p></div>
-  <div class="cta"><a class="btn" href="/app/">Start looking</a></div>
-  <nav class="links" aria-label="Footer">
-    <a href="privacy.html">Privacy</a>
-    <a href="https://github.com/nulljosh/scrounger">Source</a>
-    <a href="https://github.com/nulljosh/scrounger/issues">Report a bug</a>
-    <a href="https://jaybulb.com">More apps</a>
-    <span>&copy; 2026 Joshua Trommel. Made in Langley, BC.</span>
-  </nav>
+<footer class="jf">
+  <div class="jf-top"><img src="icon.svg" alt="" width="72" height="72"><div><h2>Someone&rsquo;s selling it.</h2><p>A quicker, quieter way through public listings, with the photos and prices up front.</p></div></div>
+  <nav class="jf-dir" aria-label="Footer"><div><h3>Use it</h3><ul><li><a href="/app/">Start looking</a></li><li><a href="https://apps.apple.com/app/id6809031662">Mac app</a></li><li><a href="#how">What it does</a></li></ul></div><div><h3>Project</h3><ul><li><a href="https://github.com/nulljosh/scrounger">Source</a></li><li><a href="https://github.com/nulljosh/scrounger/issues">Report a bug</a></li><li><a href="privacy.html">Privacy</a></li></ul></div><div><h3>More</h3><ul><li><a href="https://jaybulb.com">More apps</a></li><li><a href="mailto:info@jaybulb.com?subject=Scrounger">Feedback</a></li><li><a href="#top">Back to top</a></li></ul></div></nav>
+  <div class="jf-bar"><p>Scrounger &middot; MIT &middot; &copy; 2026 Joshua Trommel &middot; Made with <span class="jf-heart">&hearts;</span> in Langley, BC</p></div>
+  <div class="jf-scene" data-mark="mark.svg" aria-hidden="true"><canvas></canvas></div>
 </footer>
-<script src="hero.js?v=4" defer></script>
+<script src="hero.js?v=5" defer></script>
+<script src="jf.js" defer></script>
 </body>
 </html>
