@@ -220,3 +220,17 @@ test("/api/cities lists each area by slug, preferring the short name", async () 
     globalThis.fetch = real;
   }
 });
+
+test("an unreachable Craigslist answers with JSON, not a thrown error", async () => {
+  const real = globalThis.fetch, log = console.error;
+  globalThis.fetch = async () => { throw new Error("offline"); };
+  console.error = () => {};
+  try {
+    const res = await worker.fetch(new Request("https://x/api/post/abc"), makeEnv());
+    assert.equal(res.status, 502);
+    assert.ok((await res.json()).error);
+  } finally {
+    globalThis.fetch = real;
+    console.error = log;
+  }
+});

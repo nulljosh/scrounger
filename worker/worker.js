@@ -216,12 +216,8 @@ export async function addDealReasons(items, env) {
         content: `These are classifieds listings, cheapest-relative-to-market first. In one short punchy phrase each (under 8 words), say why it looks like a good deal, using only what is written here. Reply with one JSON object keyed by the ids below and nothing else, like {"${top[0].id}": "your phrase"}.\n\n${list}`,
       }],
     }));
-    // Asked for a flat {"id": "reason"} map, but models routinely ignore that
-    // and reply with an array of {id, reason} objects instead -- so accept
-    // both shapes rather than assuming compliance. The array is matched
-    // greedily (its own brackets bound it); the flat map is brace-only with
-    // no nesting, so a non-greedy match's first "}" is always its real end.
-    // Either way this drops any trailing prose the model tacks on.
+    // Asked for {"id": "reason"}, but models often reply with [{id, reason}], so accept both.
+    // The array match is greedy; the flat map has no nesting, so non-greedy is safe. Trailing prose drops.
     const raw = res?.response ?? res?.choices?.[0]?.message?.content ?? "";  // newer models answer in the OpenAI shape
   const text = typeof raw === "string" ? raw : JSON.stringify(raw);
     const arrayMatch = text.match(/\[[\s\S]*\]/);
@@ -350,7 +346,11 @@ async function report(req, env) {
 }
 
 export default {
-  async fetch(req, env) {
+  // upstream throws become JSON the apps can read
+  fetch: (req, env) => route(req, env).catch((e) => (console.error(e), json({ error: "Couldn't reach Craigslist." }, 502))),
+};
+
+async function route(req, env) {
     const url = new URL(req.url);
     const ip = req.headers.get("cf-connecting-ip") || "anon";
     const { success } = await env.RATE_LIMITER.limit({ key: ip });
@@ -363,5 +363,4 @@ export default {
     const uuid = url.pathname.match(/^\/api\/post\/([\w-]+)$/)?.[1];
     if (uuid) return post(uuid);
     return json({ error: "not found" }, 404);
-  },
-};
+}
