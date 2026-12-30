@@ -23,7 +23,7 @@ struct FreeStuff: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(listing.title).font(.headline).lineLimit(3)
                         HStack {
-                            Text(listing.postedDate, style: .relative)
+                            Text(listing.postedDate.formatted(.relative(presentation: .numeric, unitsStyle: .narrow)))
                             if let place = listing.location, !place.isEmpty { Text("· \(place)").lineLimit(1) }
                         }
                         .font(.caption2)
